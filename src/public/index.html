@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sabores del Sur — Restaurante &amp; Reservas Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Calibri', 'Segoe UI', 'sans-serif']
+          },
+          colors: {
+            primary: '#15607F',
+            primaryDeep: '#0E2430',
+            accent: '#0E8A7D',
+            accentAlt: '#6B4C9A',
+            warmGold: '#C89B3C',
+            ink: '#16242D',
+            inkMuted: '#5E7484',
+            danger: '#B3261E',
+            warning: '#B26B00',
+            surface: '#F6F9FB',
+            borderLight: '#D8EAF3'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Calibri', system-ui, sans-serif;
+      color: #16242D;
+      background-color: #F6F9FB;
+    }
+    .hero-bg {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(14, 138, 125, 0.28), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(200, 155, 60, 0.18), transparent 40%),
+        linear-gradient(135deg, #0A1B24 0%, #0E2430 55%, #15455C 100%);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Barra de Navegación Principal -->
+  <header class="bg-primaryDeep/95 backdrop-blur text-white border-b border-white/10 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <!-- Marca del Restaurante -->
+      <button onclick="switchTab('inicio')" class="flex items-center gap-3 text-left group">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-primary flex items-center justify-center shadow-inner border border-white/20 text-lg">
+          🍽️
+        </div>
+        <div>
+          <span class="font-serif text-xl font-bold tracking-tight block leading-none group-hover:text-teal-300 transition">Sabores del Sur</span>
+          <span class="text-[11px] text-slate-300 tracking-wide">Cocina Austral · Puerto Varas</span>
+        </div>
+      </button>
+
+      <!-- Menú de navegación amigable (se adapta según el rol autenticado) -->
+      <nav class="flex flex-wrap items-center gap-1.5">
+        <button onclick="switchTab('inicio')" id="tab-inicio" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-white/15 text-white transition">
+          Inicio
+        </button>
+        <button onclick="switchTab('cliente')" id="tab-cliente" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-white/10 transition">
+          Reservar Mesa
+        </button>
+        <button onclick="switchTab('recepcion')" id="tab-recepcion" class="hidden px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-white/10 transition">
+          Panel de Sala
+        </button>
+        <button onclick="switchTab('admin')" id="tab-admin" class="hidden px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-white/10 transition">
+          Administración
+        </button>
+      </nav>
+
+      <!-- Estado de sesión / Botón de Acceso -->
+      <div class="flex items-center gap-2.5">
+        <div id="user-pill" class="hidden items-center gap-2 bg-white/10 border border-white/15 rounded-full px-3 py-1.5 text-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="current-user-label" class="font-semibold text-white"></span>
+          <button onclick="handleLogout()" class="ml-1 text-rose-300 hover:text-rose-200 font-bold">Salir</button>
+        </div>
+        <button id="tab-login" onclick="switchTab('login')" class="px-4 py-2 rounded-lg text-xs font-bold bg-accent hover:bg-teal-600 text-white shadow-sm transition">
+          Iniciar Sesión
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Alertas / Notificaciones Globales -->
+  <div id="alert-box" class="max-w-7xl mx-auto px-4 sm:px-6 mt-4 hidden w-full"></div>
+
+  <!-- Contenido Principal -->
+  <main class="flex-1 w-full">
+
+    <!-- =========================================================================
+         VISTA 0: INICIO / LANDING DEL RESTAURANTE SABORES DEL SUR
+         ========================================================================= -->
+    <section id="view-inicio">
+      <!-- Hero Principal -->
+      <div class="hero-bg text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-20 grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-teal-200">
+              <span>✨</span> Abierto todos los días · 11:00 a 00:00 hrs
+            </div>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold leading-tight">
+              El sabor auténtico del sur de Chile, directo a tu mesa.
+            </h1>
+            <p class="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
+              Disfruta carnes a las brasas, pescados de la costa austral y cocina de estación en un ambiente acogedor.
+              Consulta disponibilidad en vivo y reserva tu mesa en menos de un minuto con confirmación instantánea.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="switchTab('cliente')" class="px-6 py-3.5 rounded-xl bg-accent hover:bg-teal-600 text-white font-bold text-sm shadow-lg shadow-teal-950/30 transition">
+                📅 Reservar una Mesa ahora
+              </button>
+              <button onclick="switchTab('login')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition">
+                🔐 Acceso Clientes y Personal
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-6 pt-4 text-xs text-slate-300 border-t border-white/10">
+              <span>📍 Av. Costanera Sur 450, Puerto Varas</span>
+              <span>📞 +56 65 225 0000</span>
+              <span>✅ Confirmación inmediata por correo</span>
+            </div>
+          </div>
+
+          <!-- Tarjeta de Reserva Rápida en el Hero -->
+          <div class="lg:col-span-5">
+            <div class="bg-white text-ink rounded-2xl shadow-2xl p-6 border border-white/20 space-y-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-accent">Disponibilidad en vivo</span>
+                <h2 class="font-serif text-2xl font-bold text-primaryDeep mt-0.5">Encuentra tu mesa ideal</h2>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-inkMuted mb-1">Fecha</label>
+                  <input id="hero-fecha" type="date" value="2026-12-20" min="2026-12-08" class="w-full border border-borderLight rounded-lg px-3 py-2 text-sm bg-surface" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-inkMuted mb-1">Horario</label>
+                  <select id="hero-tramo" class="w-full border border-borderLight rounded-lg px-3 py-2 text-sm bg-surface">
+                    <option value="13:00–15:00">13:00–15:00 (Almuerzo)</option>
+                    <option value="18:00–20:00">18:00–20:00 (Tarde)</option>
+                    <option value="20:00–22:00" selected>20:00–22:00 (Cena)</option>
+                    <option value="21:00–23:00">21:00–23:00 (Cena)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-inkMuted mb-1">Personas</label>
+                  <input id="hero-personas" type="number" value="4" min="1" max="20" class="w-full border border-borderLight rounded-lg px-3 py-2 text-sm bg-surface" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-inkMuted mb-1">Ambiente</label>
+                  <select id="hero-sector" class="w-full border border-borderLight rounded-lg px-3 py-2 text-sm bg-surface">
+                    <option value="Terraza" selected>Terraza</option>
+                    <option value="Salón general">Salón general</option>
+                    <option value="Familiar">Zona Familiar</option>
+                    <option value="Eventos">Salón Eventos</option>
+                  </select>
+                </div>
+              </div>
+              <button onclick="goFromHeroToBooking()" class="w-full py-3 rounded-xl bg-primary hover:bg-primaryDeep text-white font-bold text-sm transition shadow-sm">
+                Ver Mesas Disponibles →
+              </button>
+              <p class="text-[11px] text-inkMuted text-center">
+                Sin cobro por adelantado · Cancela o modifica hasta con <strong id="hero-plazo-label">2 horas</strong> de anticipación.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección Nuestros Espacios -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-8">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-accent">Nuestros Ambientes</span>
+            <h2 class="font-serif text-3xl font-bold text-primaryDeep mt-1">Elige el espacio perfecto para tu ocasión</h2>
+          </div>
+          <p class="text-sm text-inkMuted max-w-md">
+            Contamos con cuatro sectores pensados para cenas íntimas, reuniones familiares, tardes al aire libre y celebraciones corporativas.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white rounded-2xl border border-borderLight p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-teal-50 text-accent flex items-center justify-center text-xl mb-3">🌿</div>
+              <h3 class="font-bold text-primaryDeep text-lg">Terraza</h3>
+              <p class="text-xs text-inkMuted mt-1 leading-relaxed">Vista abierta, calefacción exterior y ambiente distendido. Aforo controlado de hasta 24 comensales.</p>
+            </div>
+            <button onclick="bookSector('Terraza')" class="mt-4 text-xs font-bold text-accent hover:underline text-left">
+              Reservar en Terraza →
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-borderLight p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-sky-50 text-primary flex items-center justify-center text-xl mb-3">🕯️</div>
+              <h3 class="font-bold text-primaryDeep text-lg">Salón General</h3>
+              <p class="text-xs text-inkMuted mt-1 leading-relaxed">Nuestro comedor principal con madera nativa, chimenea central y mesas de 2 a 6 personas.</p>
+            </div>
+            <button onclick="bookSector('Salón general')" class="mt-4 text-xs font-bold text-primary hover:underline text-left">
+              Reservar en Salón General →
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-borderLight p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-amber-50 text-warning flex items-center justify-center text-xl mb-3">👨‍👩‍👧‍👦</div>
+              <h3 class="font-bold text-primaryDeep text-lg">Zona Familiar</h3>
+              <p class="text-xs text-inkMuted mt-1 leading-relaxed">Mesas amplias de 4 a 10 personas, sillas para niños disponibles y fácil acceso para coches y sillas de ruedas.</p>
+            </div>
+            <button onclick="bookSector('Familiar')" class="mt-4 text-xs font-bold text-warning hover:underline text-left">
+              Reservar en Zona Familiar →
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-borderLight p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-purple-50 text-accentAlt flex items-center justify-center text-xl mb-3">🥂</div>
+              <h3 class="font-bold text-primaryDeep text-lg">Salón de Eventos</h3>
+              <p class="text-xs text-inkMuted mt-1 leading-relaxed">Espacio reservado para celebraciones, cenas de empresa y grupos de 8 hasta 20 personas.</p>
+            </div>
+            <button onclick="bookSector('Eventos')" class="mt-4 text-xs font-bold text-accentAlt hover:underline text-left">
+              Reservar en Eventos →
+            </button>
+          </div>
+        </div>
+
+        <!-- Banner de Acceso para Personal -->
+        <div class="bg-white rounded-2xl border border-borderLight p-6 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+          <div>
+            <h3 class="font-bold text-primaryDeep text-base">¿Eres parte del equipo de Sabores del Sur?</h3>
+            <p class="text-xs text-inkMuted mt-0.5">
+              Inicia sesión con tu cuenta de <strong>Recepción</strong> para gestionar el check-in de sala o como <strong>Administrador</strong> para configurar mesas, bloqueos y reportes.
+            </p>
+          </div>
+          <button onclick="switchTab('login')" class="px-5 py-2.5 rounded-xl bg-primaryDeep hover:bg-primary text-white text-xs font-bold transition">
+            Ir al Portal de Acceso →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         VISTA 1: INICIAR SESIÓN Y CREAR CUENTA (Clientes, Recepción y Admin)
+         ========================================================================= -->
+    <section id="view-login" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-accent">Acceso Seguro · Sabores del Sur</span>
+        <h2 class="font-serif text-3xl font-bold text-primaryDeep mt-1">Ingresa a tu cuenta o regístrate</h2>
+        <p class="text-sm text-inkMuted mt-1">Accede como comensal para gestionar tus reservas, o ingresa con tu cuenta de Recepcionista o Administrador.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Tarjeta Inicio de Sesión -->
+        <div class="bg-white rounded-2xl shadow-sm border border-borderLight p-6 sm:p-7">
+          <h3 class="text-xl font-bold text-primaryDeep mb-4">Iniciar Sesión</h3>
+
+          <form onsubmit="handleLogin(event)" class="space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1" for="login-email">Correo electrónico</label>
+              <input id="login-email" type="email" value="cliente@qa.cl" required
+                class="w-full border border-borderLight rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-primary bg-surface/50" />
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold mb-1" for="login-password">Contraseña</label>
+              <div class="relative flex items-center">
+                <input id="login-password" type="password" value="Usuario@_123" required
+                  class="w-full border border-borderLight rounded-lg px-3.5 py-2.5 text-sm pr-28 focus:outline-none focus:border-primary bg-surface/50" />
+                <button type="button" onclick="togglePasswordVisibility()" id="btn-toggle-pwd"
+                  class="absolute right-3 text-xs text-primary font-semibold hover:underline">
+                  Ver contraseña
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+              <div class="flex gap-2">
+                <button type="submit" class="bg-primary hover:bg-primaryDeep text-white font-bold px-5 py-2.5 rounded-lg text-sm transition">
+                  Ingresar
+                </button>
+                <button type="reset" class="bg-surface border border-borderLight text-inkMuted font-semibold px-4 py-2.5 rounded-lg text-sm">
+                  Cancelar
+                </button>
+              </div>
+              <button type="button" onclick="handleRecoverPassword()" class="text-xs font-bold text-primary hover:underline">
+                Recordar contraseña
+              </button>
+            </div>
+          </form>
+
+          <!-- Accesos rápidos por perfil para demostración -->
+          <div class="mt-6 pt-5 border-t border-borderLight">
+            <p class="text-xs font-bold text-inkMuted uppercase mb-2.5">Acceso rápido de prueba por rol:</p>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="quickLogin('cliente@qa.cl')" class="text-xs bg-surface hover:bg-borderLight border border-borderLight py-2.5 px-2 rounded-xl font-semibold text-primary transition">
+                👤 Cliente<br><span class="text-[10px] text-inkMuted font-normal">cliente@qa.cl</span>
+              </button>
+              <button onclick="quickLogin('recepcion@qa.cl')" class="text-xs bg-surface hover:bg-borderLight border border-borderLight py-2.5 px-2 rounded-xl font-semibold text-accent transition">
+                🛎️ Recepción<br><span class="text-[10px] text-inkMuted font-normal">recepcion@qa.cl</span>
+              </button>
+              <button onclick="quickLogin('admin@qa.cl')" class="text-xs bg-surface hover:bg-borderLight border border-borderLight py-2.5 px-2 rounded-xl font-semibold text-accentAlt transition">
+                🔐 Admin<br><span class="text-[10px] text-inkMuted font-normal">admin@qa.cl</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta Crear Cuenta -->
+        <div class="bg-white rounded-2xl shadow-sm border border-borderLight p-6 sm:p-7">
+          <h3 class="text-xl font-bold text-primaryDeep mb-1">¿Primera vez en Sabores del Sur?</h3>
+          <p class="text-xs text-inkMuted mb-4">Crea tu cuenta de cliente para reservar más rápido y autogestionar tus horarios.</p>
+
+          <form onsubmit="handleRegister(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Nombre completo</label>
+              <input id="reg-nombre" type="text" placeholder="Camila Rojas" required
+                class="w-full border border-borderLight rounded-lg px-3 py-2 text-sm bg-surface/50" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Correo electrónico</label>
+                <input id="reg-email" type="email" placeholder="camila.rojas@correo.cl" required
+                  class="w-full border border-borderLight rounded-lg px-3 py-2 text-sm bg-surface/50" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Teléfono</label>
+                <input id="reg-telefono" type="text" placeholder="+56 9 8765 4321"
+                  class="w-full border border-borderLight rounded-lg px-3 py-2 text-sm bg-surface/50" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" for="reg-password">Contraseña</label>
+              <div class="relative flex items-center">
+                <input id="reg-password" type="password" oninput="validateRegPasswordLive()" placeholder="Mín. 8 caracteres, mayúscula, número y símbolo" required
+                  class="w-full border border-borderLight rounded-lg px-3 py-2 text-sm pr-24 bg-surface/50" />
+                <button type="button" onclick="toggleRegPasswordVisibility()" id="btn-toggle-reg-pwd"
+                  class="absolute right-3 text-xs text-primary font-semibold hover:underline">
+                  Ver
+                </button>
+              </div>
+              <div id="reg-pwd-checklist" class="grid grid-cols-2 gap-1 mt-2 text-[11px] text-inkMuted">
+                <span id="chk-len">○ Mínimo 8 caracteres</span>
+                <span id="chk-upper">○ Una mayúscula (A-Z)</span>
+                <span id="chk-num">○ Un número (0-9)</span>
+                <span id="chk-sym">○ Un símbolo (@, #, _, !)</span>
+              </div>
+              <p id="reg-pwd-help" class="text-xs text-inkMuted mt-1 hidden"></p>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" for="reg-password-confirm">Confirmar contraseña</label>
+              <input id="reg-password-confirm" type="password" oninput="validateRegPasswordLive()" placeholder="Repite tu contraseña para verificarla" required
+                class="w-full border border-borderLight rounded-lg px-3 py-2 text-sm bg-surface/50" />
+              <p id="reg-pwd-match" class="text-xs text-inkMuted mt-1"></p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <input id="reg-policy" type="checkbox" checked required />
+              <label for="reg-policy" class="text-xs text-inkMuted">Acepto la política de privacidad y protección de datos (Ley N° 19.628).</label>
+            </div>
+            <button id="btn-register-submit" type="submit"
+              class="w-full bg-accent hover:bg-teal-700 text-white font-bold py-2.5 rounded-xl text-sm transition disabled:opacity-40">
+              Registrarme
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         VISTA 2: RESERVAR MESA Y MIS RESERVAS (Portal Cliente)
+         ========================================================================= -->
+    <section id="view-cliente" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-accent">Reservas Online</span>
+          <h2 class="font-serif text-3xl font-bold text-primaryDeep">Reserva tu mesa en 4 simples pasos</h2>
+        </div>
+        <div class="text-xs text-inkMuted bg-white border border-borderLight px-3.5 py-2 rounded-full">
+          ⏱️ Tolerancia de llegada: <strong>15 min</strong> · Cancelación gratuita hasta <strong id="plazo-label">2h</strong> antes
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+        <!-- Buscador y Creación de Reserva en 4 pasos -->
+        <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-borderLight p-6">
+          <div class="grid sm:grid-cols-4 gap-3 bg-surface p-4 rounded-xl border border-borderLight mb-4">
+            <div>
+              <label class="block text-xs font-bold mb-1 text-primaryDeep">1. Fecha</label>
+              <input id="search-fecha" type="date" value="2026-12-20" min="2026-12-08"
+                class="w-full border border-borderLight rounded-lg px-2.5 py-2 text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1 text-primaryDeep">2. Tramo horario</label>
+              <select id="search-tramo" class="w-full border border-borderLight rounded-lg px-2.5 py-2 text-sm bg-white">
+                <option value="13:00–15:00">13:00–15:00</option>
+                <option value="18:00–20:00">18:00–20:00</option>
+                <option value="20:00–22:00" selected>20:00–22:00</option>
+                <option value="21:00–23:00">21:00–23:00</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1 text-primaryDeep">3. Comensales</label>
+              <input id="search-personas" type="number" value="4" min="1" max="20"
+                class="w-full border border-borderLight rounded-lg px-2.5 py-2 text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1 text-primaryDeep">4. Sector preferido</label>
+              <select id="search-sector" class="w-full border border-borderLight rounded-lg px-2.5 py-2 text-sm bg-white">
+                <option value="Terraza" selected>Terraza</option>
+                <option value="Salón general">Salón general</option>
+                <option value="Familiar">Familiar</option>
+                <option value="Eventos">Eventos</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex justify-end mb-4">
+            <button onclick="searchAvailability()" class="bg-primary hover:bg-primaryDeep text-white font-bold px-5 py-2.5 rounded-xl text-sm transition">
+              🔍 Buscar Mesas Disponibles
+            </button>
+          </div>
+
+          <!-- Resultados de Mesas Libres -->
+          <div id="availability-results" class="mb-6"></div>
+
+          <!-- Observaciones Especiales y Confirmación -->
+          <div class="border-t border-borderLight pt-5 space-y-3.5">
+            <h3 class="text-sm font-bold text-primaryDeep">¿Alguna preferencia o requerimiento especial?</h3>
+            <div class="flex flex-wrap gap-4 text-xs text-ink">
+              <label class="flex items-center gap-2 bg-surface px-3 py-2 rounded-lg border border-borderLight cursor-pointer">
+                <input type="checkbox" id="opt-ninos" value="Silla para niños" /> 🪑 Silla para niños
+              </label>
+              <label class="flex items-center gap-2 bg-surface px-3 py-2 rounded-lg border border-borderLight cursor-pointer">
+                <input type="checkbox" id="opt-accesibilidad" value="Acceso para silla de ruedas" /> ♿ Acceso silla de ruedas
+              </label>
+              <label class="flex items-center gap-2 bg-surface px-3 py-2 rounded-lg border border-borderLight cursor-pointer">
+                <input type="checkbox" id="opt-alergias" value="Alergia alimentaria / Celiaquía" /> 🌾 Alergia alimentaria / Celiaquía
+              </label>
+            </div>
+            <div>
+              <input id="res-observaciones" type="text" placeholder="Ej: Alergia a los frutos secos, celebración de cumpleaños..."
+                class="w-full border border-borderLight rounded-lg px-3.5 py-2.5 text-sm bg-surface/50" />
+            </div>
+
+            <!-- Datos de contacto para reserva sin cuenta (CU-04: sesión activa o datos de contacto válidos) -->
+            <div id="guest-contact-box" class="bg-surface p-4 rounded-xl border border-borderLight space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-primaryDeep">Tus datos de contacto para el comprobante</span>
+                <button type="button" onclick="switchTab('login')" class="text-xs font-bold text-primary hover:underline">
+                  ¿Ya tienes cuenta? Inicia sesión →
+                </button>
+              </div>
+              <div class="grid sm:grid-cols-3 gap-2.5">
+                <input id="guest-nombre" type="text" placeholder="Nombre completo *" class="border border-borderLight rounded-lg px-3 py-2 text-xs bg-white" />
+                <input id="guest-email" type="email" placeholder="Correo electrónico *" class="border border-borderLight rounded-lg px-3 py-2 text-xs bg-white" />
+                <input id="guest-telefono" type="text" placeholder="Teléfono (+56 9 ...)" class="border border-borderLight rounded-lg px-3 py-2 text-xs bg-white" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <span id="selected-table-label" class="text-xs font-bold text-accent bg-teal-50 px-3 py-1.5 rounded-full border border-teal-200">
+                Mesa seleccionada: Asignación automática
+              </span>
+              <button onclick="confirmNewReservation()" class="bg-accent hover:bg-teal-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm shadow-sm transition">
+                Confirmar Reserva ✓
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel "Mis Reservas" -->
+        <div class="bg-white rounded-2xl shadow-sm border border-borderLight p-6 flex flex-col">
+          <div class="mb-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-accent">Tu historial</span>
+            <h3 class="font-serif text-2xl font-bold text-primaryDeep">Mis Reservas</h3>
+          </div>
+          <div id="mis-reservas-list" class="space-y-3 text-sm flex-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         VISTA 3: PANEL DE RECEPCIÓN Y OPERACIÓN DE SALA
+         ========================================================================= -->
+    <section id="view-recepcion" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-accent">Operación de Mesón</span>
+        <h2 class="font-serif text-3xl font-bold text-primaryDeep">Panel de Recepción y Control de Sala</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-borderLight p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-lg font-bold text-primaryDeep">Plano de Mesas en Tiempo Real</h3>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">Libre</span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold">Reservada</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 font-bold">Ocupada</span>
+              <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 font-bold">Bloqueada</span>
+            </div>
+          </div>
+          <div id="reception-floor-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        </div>
+
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl shadow-sm border border-borderLight p-6 space-y-4">
+            <h3 class="text-lg font-bold text-primaryDeep">Llegadas del Turno</h3>
+            <div id="reception-arrivals-list" class="space-y-3 text-xs"></div>
+          </div>
+
+          <!-- Reserva telefónica sin cuenta (CP-RF04-07 - Origen: Mesón) -->
+          <div class="bg-white rounded-2xl shadow-sm border border-borderLight p-6 space-y-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-accent">Atención Telefónica / Presencial</span>
+              <h3 class="text-base font-bold text-primaryDeep">Nueva Reserva de Mesón (Sin cuenta)</h3>
+            </div>
+            <form onsubmit="handleReceptionPhoneBooking(event)" class="space-y-2.5 text-xs">
+              <input id="rec-nombre" type="text" placeholder="Nombre del comensal (ej. Jorge Pinto)" required class="w-full border border-borderLight rounded-lg px-3 py-2 bg-surface/50" />
+              <div class="grid grid-cols-2 gap-2">
+                <input id="rec-telefono" type="text" placeholder="Teléfono (+56 9 ...)" required class="w-full border border-borderLight rounded-lg px-3 py-2 bg-surface/50" />
+                <input id="rec-personas" type="number" value="2" min="1" max="20" required class="w-full border border-borderLight rounded-lg px-3 py-2 bg-surface/50" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="rec-fecha" type="date" value="2026-12-20" min="2026-12-08" required class="w-full border border-borderLight rounded-lg px-2.5 py-2 bg-surface/50" />
+                <select id="rec-tramo" class="w-full border border-borderLight rounded-lg px-2.5 py-2 bg-surface/50">
+                  <option value="13:00–15:00">13:00–15:00</option>
+                  <option value="20:00–22:00">20:00–22:00</option>
+                  <option value="21:00–23:00" selected>21:00–23:00</option>
+                </select>
+              </div>
+              <select id="rec-sector" class="w-full border border-borderLight rounded-lg px-2.5 py-2 bg-surface/50">
+                <option value="Salón general" selected>Salón general</option>
+                <option value="Terraza">Terraza</option>
+                <option value="Familiar">Familiar</option>
+                <option value="Eventos">Eventos</option>
+              </select>
+              <button type="submit" class="w-full bg-primary hover:bg-primaryDeep text-white font-bold py-2.5 rounded-xl transition">
+                📞 Registrar Reserva (Origen: Mesón)
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         VISTA 4: PANEL DE ADMINISTRACIÓN, REPORTES Y AUDITORÍA
+         ========================================================================= -->
+    <section id="view-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-accentAlt">Gerencia y Configuración</span>
+        <h2 class="font-serif text-3xl font-bold text-primaryDeep">Dashboard Administrativo</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Alta de Mesa -->
+        <div class="bg-white rounded-2xl shadow-sm border border-borderLight p-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-accent">Espacios</span>
+          <h3 class="text-lg font-bold text-primaryDeep mb-3">Agregar Nueva Mesa</h3>
+          <form onsubmit="handleAdminCreateTable(event)" class="space-y-2.5 text-xs">
+            <div>
+              <label class="font-bold block mb-1">Identificador (ej. M-21)</label>
+              <input id="adm-mesa-num" type="text" value="M-21" required class="w-full border border-borderLight rounded-lg px-2.5 py-2" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="font-bold block mb-1">Capacidad Mín.</label>
+                <input id="adm-mesa-min" type="number" value="2" required class="w-full border border-borderLight rounded-lg px-2.5 py-2" />
+              </div>
+              <div>
+                <label class="font-bold block mb-1">Capacidad Máx.</label>
+                <input id="adm-mesa-max" type="number" value="4" required class="w-full border border-borderLight rounded-lg px-2.5 py-2" />
+              </div>
+            </div>
+            <div>
+              <label class="font-bold block mb-1">Sector Físico</label>
+              <select id="adm-mesa-sector" class="w-full border border-borderLight rounded-lg px-2.5 py-2">
+                <option value="Terraza">Terraza</option>
+                <option value="Salón general">Salón general</option>
+                <option value="Familiar">Familiar</option>
+                <option value="Eventos">Eventos</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full bg-primary hover:bg-primaryDeep text-white font-bold py-2.5 rounded-xl mt-2 transition">
+              Guardar Mesa
+            </button>
+          </form>
+        </div>
+
+        <!-- Bloqueo de Zonas -->
+        <div class="bg-white rounded-2xl shadow-sm border border-borderLight p-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-accentAlt">Eventos y Mantención</span>
+          <h3 class="text-lg font-bold text-primaryDeep mb-3">Bloquear Sector o Mesa</h3>
+          <form onsubmit="handleAdminCreateBlock(event)" class="space-y-2.5 text-xs">
+            <div>
+              <label class="font-bold block mb-1">Espacio a bloquear</label>
+              <select id="adm-block-target" class="w-full border border-borderLight rounded-lg px-2.5 py-2">
+                <option value="SECTOR:Eventos">Sector completo: Eventos</option>
+                <option value="SECTOR:Terraza">Sector completo: Terraza</option>
+                <option value="MESA:M-12">Mesa individual: M-12</option>
+              </select>
+            </div>
+            <div>
+              <label class="font-bold block mb-1">Fecha</label>
+              <input id="adm-block-date" type="date" value="2026-12-24" class="w-full border border-borderLight rounded-lg px-2.5 py-2" />
+            </div>
+            <div>
+              <label class="font-bold block mb-1">Motivo</label>
+              <input id="adm-block-reason" type="text" value="Evento corporativo" required class="w-full border border-borderLight rounded-lg px-2.5 py-2" />
+            </div>
+            <button type="submit" class="w-full bg-accentAlt hover:opacity-95 text-white font-bold py-2.5 rounded-xl mt-2 transition">
+              Aplicar Bloqueo Preventivo
+            </button>
+          </form>
+        </div>
+
+        <!-- Reportería -->
+        <div class="bg-white rounded-2xl shadow-sm border border-borderLight p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-accent">Analítica</span>
+            <h3 class="text-lg font-bold text-primaryDeep mb-3">Informe de Ocupación</h3>
+            <div id="admin-report-summary" class="space-y-2 text-xs text-ink">
+              <p class="text-inkMuted">Genera el informe del periodo para ver el porcentaje de ocupación y la tasa de inasistencias.</p>
+            </div>
+          </div>
+          <div class="space-y-2 pt-3 border-t border-borderLight mt-4">
+            <button onclick="loadAdminReport()" class="w-full bg-primary hover:bg-primaryDeep text-white font-bold py-2 rounded-xl text-xs transition">
+              Actualizar Métricas
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="exportReportFormat('CSV')" class="bg-surface border border-borderLight text-primary font-bold py-2 rounded-xl text-xs hover:bg-borderLight">
+                ⬇ Exportar CSV
+              </button>
+              <button onclick="exportReportFormat('PDF')" class="bg-surface border border-borderLight text-danger font-bold py-2 rounded-xl text-xs hover:bg-red-50">
+                ⬇ Exportar PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bitácora de Auditoría -->
+      <div class="bg-white rounded-2xl shadow-sm border border-borderLight p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-accent">Seguridad y Trazabilidad</span>
+            <h3 class="text-lg font-bold text-primaryDeep">Bitácora de Auditoría en Tiempo Real</h3>
+          </div>
+          <button onclick="loadAuditLog()" class="text-xs bg-surface border border-borderLight px-3.5 py-1.5 rounded-lg font-bold text-primary hover:bg-borderLight">
+            Actualizar bitácora
+          </button>
+        </div>
+        <div id="admin-audit-list" class="space-y-1.5 text-xs max-h-48 overflow-y-auto">
+          <p class="text-inkMuted">Inicie sesión como Administrador para inspeccionar eventos de auditoría.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de página del Restaurante -->
+  <footer class="bg-primaryDeep text-slate-300 mt-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap justify-between items-center gap-3 text-xs">
+      <div>
+        <strong class="text-white font-serif text-sm">Sabores del Sur</strong> · Av. Costanera Sur 450, Puerto Varas · Horario 11:00 a 00:00 hrs
+      </div>
+      <div class="text-slate-400">
+        Conexión segura TLS 1.3 · Protección de datos Ley N° 19.628
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currentToken = sessionStorage.getItem('sds_token') || null;
+    let currentUser = JSON.parse(sessionStorage.getItem('sds_user') || 'null');
+    let selectedTableNumber = null;
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function authHeaders(extra = {}) {
+      const headers = { ...extra };
+      if (currentToken) headers['Authorization'] = `Bearer ${currentToken}`;
+      return headers;
+    }
+
+    function updateNavigationByRole() {
+      const userPill = document.getElementById('user-pill');
+      const loginBtn = document.getElementById('tab-login');
+      const tabRecepcion = document.getElementById('tab-recepcion');
+      const tabAdmin = document.getElementById('tab-admin');
+      const label = document.getElementById('current-user-label');
+
+      const guestBox = document.getElementById('guest-contact-box');
+      if (guestBox) guestBox.classList.toggle('hidden', Boolean(currentUser));
+
+      if (currentUser) {
+        label.textContent = `${currentUser.nombreCompleto} (${currentUser.rol})`;
+        userPill.classList.remove('hidden');
+        userPill.classList.add('flex');
+        loginBtn.classList.add('hidden');
+
+        // Mostrar paneles operativos solo a los roles autorizados
+        const canSeeReception = currentUser.rol === 'RECEPCIONISTA' || currentUser.rol === 'ADMINISTRADOR';
+        const canSeeAdmin = currentUser.rol === 'ADMINISTRADOR';
+        tabRecepcion.classList.toggle('hidden', !canSeeReception);
+        tabAdmin.classList.toggle('hidden', !canSeeAdmin);
+      } else {
+        userPill.classList.add('hidden');
+        userPill.classList.remove('flex');
+        loginBtn.classList.remove('hidden');
+        tabRecepcion.classList.add('hidden');
+        tabAdmin.classList.add('hidden');
+      }
+    }
+
+    function handleLogout() {
+      currentToken = null;
+      currentUser = null;
+      sessionStorage.removeItem('sds_token');
+      sessionStorage.removeItem('sds_user');
+      updateNavigationByRole();
+      switchTab('inicio');
+      showAlert('Has cerrado tu sesión correctamente.');
+    }
+
+    function showAlert(msg, isError = false) {
+      const box = document.getElementById('alert-box');
+      box.className = `max-w-7xl mx-auto px-4 sm:px-6 mt-4 w-full`;
+      box.innerHTML = `<div class="p-3.5 rounded-xl border text-sm font-semibold shadow-sm ${
+        isError ? 'bg-red-50 border-danger text-danger' : 'bg-teal-50 border-accent text-primaryDeep'
+      }">${escapeHtml(msg)}</div>`;
+      box.classList.remove('hidden');
+    }
+
+    function hideAlert() {
+      document.getElementById('alert-box').classList.add('hidden');
+    }
+
+    function switchTab(tab) {
+      hideAlert();
+      ['inicio', 'login', 'cliente', 'recepcion', 'admin'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        if (btn && t !== 'login') {
+          if (t === tab) {
+            btn.className = btn.className.replace(/text-slate-200 hover:bg-white\/10/g, '').trim();
+            if (!btn.className.includes('bg-white/15')) btn.classList.add('bg-white/15', 'text-white');
+          } else {
+            btn.classList.remove('bg-white/15', 'text-white');
+            if (!btn.className.includes('text-slate-200')) btn.classList.add('text-slate-200', 'hover:bg-white/10');
+          }
+        }
+      });
+
+      if (tab === 'cliente') {
+        searchAvailability();
+        loadReservations();
+      } else if (tab === 'recepcion') {
+        loadReceptionFloor();
+      } else if (tab === 'admin') {
+        loadAdminReport();
+        loadAuditLog();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goFromHeroToBooking() {
+      document.getElementById('search-fecha').value = document.getElementById('hero-fecha').value;
+      document.getElementById('search-tramo').value = document.getElementById('hero-tramo').value;
+      document.getElementById('search-personas').value = document.getElementById('hero-personas').value;
+      document.getElementById('search-sector').value = document.getElementById('hero-sector').value;
+      switchTab('cliente');
+    }
+
+    function bookSector(sectorName) {
+      document.getElementById('search-sector').value = sectorName;
+      switchTab('cliente');
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById('login-password');
+      const btn = document.getElementById('btn-toggle-pwd');
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = 'Ocultar';
+      } else {
+        input.type = 'password';
+        btn.textContent = 'Ver contraseña';
+      }
+    }
+
+    function toggleRegPasswordVisibility() {
+      const p1 = document.getElementById('reg-password');
+      const p2 = document.getElementById('reg-password-confirm');
+      const btn = document.getElementById('btn-toggle-reg-pwd');
+      const show = p1.type === 'password';
+      p1.type = show ? 'text' : 'password';
+      p2.type = show ? 'text' : 'password';
+      btn.textContent = show ? 'Ocultar' : 'Ver';
+    }
+
+    function validateRegPasswordLive() {
+      const val = document.getElementById('reg-password').value;
+      const confirmVal = document.getElementById('reg-password-confirm').value;
+      const help = document.getElementById('reg-pwd-help');
+      const matchMsg = document.getElementById('reg-pwd-match');
+      const btn = document.getElementById('btn-register-submit');
+
+      const hasLen = val.length >= 8;
+      const hasUpper = /[A-Z]/.test(val);
+      const hasNum = /[0-9]/.test(val);
+      const hasSym = /[^A-Za-z0-9]/.test(val);
+
+      const paintRule = (id, passed, label) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = `${passed ? '✓' : '○'} ${label}`;
+        el.className = passed ? 'text-accent font-semibold' : 'text-inkMuted';
+      };
+
+      paintRule('chk-len', hasLen, 'Mínimo 8 caracteres');
+      paintRule('chk-upper', hasUpper, 'Una mayúscula (A-Z)');
+      paintRule('chk-num', hasNum, 'Un número (0-9)');
+      paintRule('chk-sym', hasSym, 'Un símbolo (@, #, _, !)');
+
+      const policyOk = hasLen && hasUpper && hasNum && hasSym;
+      const matchOk = confirmVal.length > 0 && val === confirmVal;
+
+      if (!policyOk && val.length > 0) {
+        help.textContent = 'Regla incumplida: mínimo 8 caracteres, una mayúscula, un número y un símbolo.';
+        help.className = 'text-xs text-danger font-semibold mt-1';
+      } else if (policyOk) {
+        help.textContent = 'Contraseña segura conforme a la política de acceso.';
+        help.className = 'text-xs text-accent font-semibold mt-1';
+      } else {
+        help.className = 'text-xs text-inkMuted mt-1 hidden';
+      }
+
+      if (confirmVal.length === 0) {
+        matchMsg.textContent = '';
+      } else if (matchOk) {
+        matchMsg.textContent = '✓ Las contraseñas coinciden.';
+        matchMsg.className = 'text-xs text-accent font-semibold mt-1';
+      } else {
+        matchMsg.textContent = '✗ Las contraseñas no coinciden.';
+        matchMsg.className = 'text-xs text-danger font-semibold mt-1';
+      }
+
+      btn.disabled = !(policyOk && matchOk);
+    }
+
+    async function handleLogin(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      if (!res.ok) return showAlert(data.error, true);
+
+      currentToken = data.token;
+      currentUser = data.user;
+      sessionStorage.setItem('sds_token', currentToken);
+      sessionStorage.setItem('sds_user', JSON.stringify(currentUser));
+      updateNavigationByRole();
+
+      if (data.rol === 'CLIENTE') switchTab('cliente');
+      if (data.rol === 'RECEPCIONISTA') switchTab('recepcion');
+      if (data.rol === 'ADMINISTRADOR') switchTab('admin');
+      showAlert(`¡Bienvenido(a), ${data.user.nombreCompleto}! Ingresaste con perfil ${data.rol}.`);
+    }
+
+    function quickLogin(email) {
+      document.getElementById('login-email').value = email;
+      document.getElementById('login-password').value = 'Usuario@_123';
+      return handleLogin(null);
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const pwd = document.getElementById('reg-password').value;
+      const pwdConfirm = document.getElementById('reg-password-confirm').value;
+      if (pwd !== pwdConfirm) {
+        return showAlert('Las contraseñas no coinciden. Verifica ambos campos antes de registrarte.', true);
+      }
+      const payload = {
+        nombreCompleto: document.getElementById('reg-nombre').value,
+        email: document.getElementById('reg-email').value,
+        telefono: document.getElementById('reg-telefono').value,
+        password: pwd,
+        aceptaPolitica: document.getElementById('reg-policy').checked
+      };
+      const res = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) return showAlert(data.error, true);
+
+      currentToken = data.token;
+      currentUser = data.user;
+      sessionStorage.setItem('sds_token', currentToken);
+      sessionStorage.setItem('sds_user', JSON.stringify(currentUser));
+      updateNavigationByRole();
+      switchTab('cliente');
+      showAlert(`¡Cuenta creada con éxito! Te enviamos un correo de bienvenida a ${data.user.email}.`);
+    }
+
+    async function handleRecoverPassword() {
+      const email = document.getElementById('login-email').value;
+      const res = await fetch('/api/auth/recover', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      const data = await res.json();
+      if (!res.ok) return showAlert(data.error, true);
+      showAlert(`Te enviamos un enlace de recuperación de un solo uso (vigencia ${data.vigenciaMinutos} min) a ${email}.`);
+    }
+
+    async function searchAvailability() {
+      const fecha = document.getElementById('search-fecha').value;
+      const tramo = document.getElementById('search-tramo').value;
+      const personas = document.getElementById('search-personas').value;
+      const sector = document.getElementById('search-sector').value;
+
+      const res = await fetch(`/api/availability?fecha=${encodeURIComponent(fecha)}&tramo=${encodeURIComponent(tramo)}&personas=${encodeURIComponent(personas)}&sector=${encodeURIComponent(sector)}`);
+      const data = await res.json();
+      const container = document.getElementById('availability-results');
+
+      if (!res.ok || !data.disponible) {
+        container.innerHTML = `
+          <div class="p-4 rounded-xl bg-amber-50 border border-warning text-warning text-xs font-semibold">
+            ${escapeHtml(data.motivoBloqueo || data.mensaje || data.error || 'No hay mesas disponibles')}
+            ${data.sugerenciasTramos && data.sugerenciasTramos.length ? `<div class="mt-1 text-ink">Horarios alternativos cercanos: ${data.sugerenciasTramos.map(escapeHtml).join(' · ')}</div>` : ''}
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <p class="text-xs font-bold text-inkMuted mb-2.5">Mesas libres en ${escapeHtml(data.sector)} (${data.mesas.length} disponibles — haz clic para elegir):</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          ${data.mesas.map(m => `
+            <button type="button" onclick="selectTable('${escapeHtml(m.numeroMesa)}')"
+              class="p-3 rounded-xl border ${selectedTableNumber === m.numeroMesa ? 'border-accent bg-teal-50 ring-2 ring-accent/30' : 'border-borderLight bg-surface'} text-left hover:border-primary transition">
+              <div class="font-bold text-primaryDeep text-sm">${escapeHtml(m.numeroMesa)}</div>
+              <div class="text-[11px] text-inkMuted">${m.capacidadMin} a ${m.capacidadMax} personas</div>
+            </button>
+          `).join('')}
+        </div>`;
+    }
+
+    function selectTable(num) {
+      selectedTableNumber = num;
+      document.getElementById('selected-table-label').textContent = `Mesa seleccionada: ${num}`;
+      searchAvailability();
+    }
+
+    async function confirmNewReservation() {
+      const opciones = [];
+      if (document.getElementById('opt-ninos').checked) opciones.push('Silla para niños');
+      if (document.getElementById('opt-accesibilidad').checked) opciones.push('Acceso para silla de ruedas');
+      if (document.getElementById('opt-alergias').checked) opciones.push('Alergia alimentaria');
+
+      let nombreCliente = '';
+      let emailCliente = '';
+      let telefonoCliente = '';
+
+      if (currentUser) {
+        nombreCliente = currentUser.nombreCompleto;
+        emailCliente = currentUser.email;
+        telefonoCliente = currentUser.telefono || '';
+      } else {
+        nombreCliente = document.getElementById('guest-nombre').value.trim();
+        emailCliente = document.getElementById('guest-email').value.trim();
+        telefonoCliente = document.getElementById('guest-telefono').value.trim();
+        if (!nombreCliente || !emailCliente) {
+          return showAlert('Para reservar sin cuenta debes ingresar tu nombre completo y correo electrónico (o iniciar sesión).', true);
+        }
+      }
+
+      const payload = {
+        nombreCliente,
+        emailCliente,
+        telefonoCliente,
+        fecha: document.getElementById('search-fecha').value,
+        tramo: document.getElementById('search-tramo').value,
+        personas: Number(document.getElementById('search-personas').value),
+        sector: document.getElementById('search-sector').value,
+        mesaIdOrNumero: selectedTableNumber,
+        observaciones: document.getElementById('res-observaciones').value,
+        opcionesEspeciales: opciones
+      };
+
+      const res = await fetch('/api/reservations', {
+        method: 'POST',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) return showAlert(data.error, true);
+
+      showAlert(`¡Reserva Confirmada! Tu código es ${data.reserva.codigoReserva} (Mesa ${data.mesa.numeroMesa}). Enviamos el comprobante a tu correo.`);
+      selectedTableNumber = null;
+      document.getElementById('selected-table-label').textContent = 'Mesa seleccionada: Asignación automática';
+      searchAvailability();
+      loadReservations();
+    }
+
+    async function loadReservations() {
+      const list = document.getElementById('mis-reservas-list');
+      if (!currentUser) {
+        list.innerHTML = `
+          <div class="p-4 rounded-xl border border-borderLight bg-surface space-y-2.5 text-xs">
+            <p class="text-ink font-semibold">¿Quieres consultar, reprogramar o cancelar tus reservas?</p>
+            <p class="text-inkMuted">Inicia sesión con tu cuenta de cliente o regístrate para ver tu historial completo. También puedes reservar ahora mismo ingresando tus datos de contacto.</p>
+            <button onclick="switchTab('login')" class="w-full py-2 rounded-lg bg-primary text-white font-bold hover:bg-primaryDeep transition">
+              Iniciar Sesión / Crear Cuenta
+            </button>
+          </div>`;
+        return;
+      }
+
+      const res = await fetch('/api/reservations', { headers: authHeaders() });
+      const data = await res.json();
+      document.getElementById('plazo-label').textContent = `${data.parametros.plazoMinimoModificacionHoras}h`;
+
+      if (!data.reservas.length) {
+        list.innerHTML = `<p class="text-xs text-inkMuted bg-surface p-4 rounded-xl border border-borderLight">Aún no tienes reservas activas. Selecciona tu horario a la izquierda para confirmar tu primera mesa.</p>`;
+        return;
+      }
+
+      list.innerHTML = data.reservas.map(r => `
+        <div class="p-3.5 rounded-xl border border-borderLight bg-surface space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-primaryDeep">${escapeHtml(r.codigoReserva)}</span>
+            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white border border-borderLight text-accent">${escapeHtml(r.estado)}</span>
+          </div>
+          <div class="text-xs text-inkMuted">📅 ${escapeHtml(r.fechaReserva)} · 🕒 ${escapeHtml(r.horaInicio)}–${escapeHtml(r.horaFin)} · 👥 ${r.cantidadPersonas} pers.</div>
+          ${r.observaciones ? `<div class="text-[11px] italic text-ink">"${escapeHtml(r.observaciones)}"</div>` : ''}
+          <div class="flex gap-2 pt-1.5">
+            <button onclick="cancelRes('${escapeHtml(r.codigoReserva)}')" ${r.estado === 'CANCELADO' ? 'disabled' : ''}
+              class="text-xs text-danger font-bold hover:underline disabled:opacity-40">Cancelar reserva</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function cancelRes(codigo) {
+      const res = await fetch(`/api/reservations/${encodeURIComponent(codigo)}/cancel`, {
+        method: 'DELETE',
+        headers: authHeaders()
+      });
+      const data = await res.json();
+      if (!res.ok) return showAlert(data.error, true);
+      showAlert(`Reserva ${codigo} cancelada y mesa liberada inmediatamente.`);
+      loadReservations();
+      searchAvailability();
+    }
+
+    async function loadReceptionFloor() {
+      const res = await fetch('/api/reception/reservations-today?fecha=2026-12-20', { headers: authHeaders() });
+      const data = await res.json();
+      if (!res.ok) {
+        document.getElementById('reception-floor-grid').innerHTML =
+          `<div class="col-span-4 p-4 rounded-xl bg-red-50 border border-danger text-danger text-xs font-bold">${escapeHtml(data.error)}</div>`;
+        document.getElementById('reception-arrivals-list').innerHTML = '';
+        return;
+      }
+
+      const badgeColors = {
+        libre: 'bg-emerald-50 border-emerald-300 text-emerald-900',
+        reservada: 'bg-amber-50 border-amber-300 text-amber-900',
+        ocupada: 'bg-sky-50 border-sky-300 text-sky-900',
+        bloqueada: 'bg-rose-50 border-rose-300 text-rose-900'
+      };
+
+      document.getElementById('reception-floor-grid').innerHTML = data.mesas.map(m => `
+        <div class="p-3 rounded-xl border ${badgeColors[m.estadoVisual] || ''} flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm">${escapeHtml(m.numeroMesa)}</span>
+            <span class="text-[10px] uppercase font-bold">${escapeHtml(m.estadoVisual)}</span>
+          </div>
+          <div class="text-[11px] mt-1">${escapeHtml(m.sector)} (${m.capacidadMin}-${m.capacidadMax}p)</div>
+          ${m.reservaAsociada ? `<div class="text-[11px] font-bold mt-1">Res: ${escapeHtml(m.reservaAsociada)}</div>` : ''}
+        </div>
+      `).join('');
+
+      const arrList = document.getElementById('reception-arrivals-list');
+      if (!data.llegadas.length) {
+        arrList.innerHTML = `<p class="text-inkMuted">No hay reservas para el turno consultado.</p>`;
+        return;
+      }
+
+      arrList.innerHTML = data.llegadas.map(r => `
+        <div class="p-3.5 rounded-xl border border-borderLight bg-surface space-y-2">
+          <div class="flex justify-between font-bold">
+            <span class="text-primaryDeep">${escapeHtml(r.codigoReserva)} · ${escapeHtml(r.nombreCliente)}</span>
+            <span>${escapeHtml(r.horaInicio)} (${escapeHtml(r.estado)})</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="receptionAction('${escapeHtml(r.codigoReserva)}', 'checkin')" class="px-2.5 py-1 bg-accent text-white rounded-lg font-bold">Check-in</button>
+            <button onclick="receptionAction('${escapeHtml(r.codigoReserva)}', 'delayed')" class="px-2.5 py-1 bg-warning text-white rounded-lg font-bold">Atrasado</button>
+            <button onclick="receptionAction('${escapeHtml(r.codigoReserva)}', 'noshow')" class="px-2.5 py-1 bg-danger text-white rounded-lg font-bold">No-Show</button>
+            <button onclick="receptionAction('${escapeHtml(r.codigoReserva)}', 'complete')" class="px-2.5 py-1 bg-primary text-white rounded-lg font-bold">Completar</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function receptionAction(codigo, action) {
+      const res = await fetch(`/api/reception/reservations/${encodeURIComponent(codigo)}/${action}`, {
+        method: 'PATCH',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ fechaActual: '2026-12-20' })
+      });
+      const data = await res.json();
+      if (!res.ok) return showAlert(data.error, true);
+      showAlert(`Estado de reserva ${codigo} actualizado (${action.toUpperCase()}).`);
+      loadReceptionFloor();
+    }
+
+    async function handleReceptionPhoneBooking(e) {
+      e.preventDefault();
+      const payload = {
+        nombreCliente: document.getElementById('rec-nombre').value.trim(),
+        telefonoCliente: document.getElementById('rec-telefono').value.trim(),
+        fecha: document.getElementById('rec-fecha').value,
+        tramo: document.getElementById('rec-tramo').value,
+        personas: Number(document.getElementById('rec-personas').value),
+        sector: document.getElementById('rec-sector').value,
+        origen: 'Mesón'
+      };
+      const res = await fetch('/api/reservations', {
+        method: 'POST',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) return showAlert(data.error, true);
+      e.target.reset();
+      showAlert(`Reserva telefónica registrada (${data.reserva.codigoReserva}, origen: Mesón) para ${payload.nombreCliente} en Mesa ${data.mesa.numeroMesa}.`);
+      loadReceptionFloor();
+    }
+
+    async function handleAdminCreateTable(e) {
+      e.preventDefault();
+      const payload = {
+        numeroMesa: document.getElementById('adm-mesa-num').value,
+        capacidadMin: Number(document.getElementById('adm-mesa-min').value),
+        capacidadMax: Number(document.getElementById('adm-mesa-max').value),
+        sector: document.getElementById('adm-mesa-sector').value
+      };
+      const res = await fetch('/api/admin/tables', {
+        method: 'POST',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) return showAlert(data.error, true);
+      showAlert(`Mesa ${data.mesa.numeroMesa} registrada en sector ${payload.sector}.`);
+      loadAuditLog();
+    }
+
+    async function handleAdminCreateBlock(e) {
+      e.preventDefault();
+      const target = document.getElementById('adm-block-target').value;
+      const [type, val] = target.split(':');
+      const payload = {
+        sector: type === 'SECTOR' ? val : null,
+        mesa: type === 'MESA' ? val : null,
+        fechaInicio: document.getElementById('adm-block-date').value,
+        motivo: document.getElementById('adm-block-reason').value,
+        force: true
+      };
+      const res = await fetch('/api/admin/blocks', {
+        method: 'POST',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) return showAlert(data.error, true);
+      showAlert(`Bloqueo aplicado sobre ${val} (${payload.motivo}).`);
+      loadAuditLog();
+    }
+
+    async function loadAdminReport() {
+      const res = await fetch('/api/admin/reports?fechaInicio=2026-10-01&fechaFin=2026-12-31', { headers: authHeaders() });
+      const data = await res.json();
+      const box = document.getElementById('admin-report-summary');
+      if (!res.ok) {
+        box.innerHTML = `<p class="text-danger font-bold">${escapeHtml(data.error)}</p>`;
+        return;
+      }
+      if (data.empty) {
+        box.innerHTML = `<p class="text-inkMuted italic">${escapeHtml(data.mensajeEstadoVacio)}</p>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="grid grid-cols-2 gap-2.5 bg-surface p-3 rounded-xl border border-borderLight">
+          <div><span class="text-inkMuted block text-[11px]">Ocupación Promedio</span><strong class="text-xl text-primary">${data.ocupacionPromedio}%</strong></div>
+          <div><span class="text-inkMuted block text-[11px]">Índice No-Show</span><strong class="text-xl text-danger">${data.indiceInasistencias}%</strong></div>
+        </div>
+        <div class="text-[11px] text-inkMuted pt-1">Total reservas en el periodo: <strong>${data.totalReservasPeriodo}</strong></div>
+      `;
+    }
+
+    async function loadAuditLog() {
+      const list = document.getElementById('admin-audit-list');
+      const res = await fetch('/api/admin/audit', { headers: authHeaders() });
+      const data = await res.json();
+      if (!res.ok) {
+        list.innerHTML = `<p class="text-danger font-semibold">${escapeHtml(data.error)}</p>`;
+        return;
+      }
+      if (!data.eventos.length) {
+        list.innerHTML = `<p class="text-inkMuted">Sin eventos registrados aún.</p>`;
+        return;
+      }
+      list.innerHTML = data.eventos.map(ev => `
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-surface border border-borderLight">
+          <div>
+            <span class="font-bold text-primary">[${escapeHtml(ev.accion)}]</span>
+            <span class="text-ink ml-1">${escapeHtml(ev.detalle)}</span>
+          </div>
+          <span class="text-[10px] text-inkMuted whitespace-nowrap">${escapeHtml(ev.fecha.slice(0, 19).replace('T', ' '))}</span>
+        </div>
+      `).join('');
+    }
+
+    async function exportReportFormat(fmt) {
+      const res = await fetch(`/api/admin/reports?fechaInicio=2026-10-01&fechaFin=2026-12-31&export=${fmt}`, { headers: authHeaders() });
+      const data = await res.json();
+      if (!res.ok) return showAlert(data.error, true);
+      if (data.exported) {
+        showAlert(`Archivo ${data.exported.filename} (${fmt}) generado con codificación UTF-8 correcta.`);
+      }
+    }
+
+    // Inicialización: muestra la bienvenida del restaurante (o abre demo/login si viene por URL)
+    updateNavigationByRole();
+    const urlParams = new URLSearchParams(window.location.search);
+    const demoEmail = urlParams.get('demo');
+    const viewParam = urlParams.get('view');
+    if (demoEmail) {
+      quickLogin(demoEmail);
+    } else if (viewParam) {
+      switchTab(viewParam);
+    }
+  </script>
+</body>
+</html>
