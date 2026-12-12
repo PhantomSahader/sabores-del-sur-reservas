@@ -1,0 +1,14 @@
+{
+  "name": "sabores-del-sur-reservas",
+  "version": "1.2.0",
+  "description": "Sistema de Gestión de Reservas y Mesas — Sabores del Sur (IEEE 830 ERS v1.2.0)",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage tests/*.test.js",
+    "generate:planilla": "node scripts/generate-planilla.js"
+  },
+  "author": "Vicente Flores · Rodrigo Gallardo · Joaquín Soto",
+  "license": "MIT"
+}
