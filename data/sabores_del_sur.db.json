@@ -1,0 +1,326 @@
+{
+  "version": "1.2.0",
+  "updatedAt": "2026-12-08T19:06:36.320Z",
+  "counters": {
+    "usuarios": 4,
+    "sectores": 5,
+    "mesas": 15,
+    "reservas": 5,
+    "bloqueos_zonas": 1,
+    "historial_auditoria": 5
+  },
+  "roles": [
+    {
+      "id": 1,
+      "nombre": "ADMINISTRADOR"
+    },
+    {
+      "id": 2,
+      "nombre": "RECEPCIONISTA"
+    },
+    {
+      "id": 3,
+      "nombre": "CLIENTE"
+    }
+  ],
+  "parametros": {
+    "plazoMinimoModificacionHoras": 2,
+    "toleranciaAtrasoMinutos": 15,
+    "retencionTemporalMinutos": 10,
+    "maxComensalesReservaWeb": 20
+  },
+  "usuarios": [
+    {
+      "id": 1,
+      "nombreCompleto": "Administrador General",
+      "email": "admin@qa.cl",
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$c119187b4ab6ddbdaef1adc8acae0adc$44fa71237fc512f34c6cc9a551ee9e619e3aba0b53c0e1d0166f1b0a705d8062fad6e5e901ae375ef4c21debd7528de2d022c6a443f8f8379deb457fc03ee2e7",
+      "telefono": "+56 9 1000 0001",
+      "rol": "ADMINISTRADOR",
+      "activo": true
+    },
+    {
+      "id": 2,
+      "nombreCompleto": "Recepcionista Turno",
+      "email": "recepcion@qa.cl",
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$c119187b4ab6ddbdaef1adc8acae0adc$44fa71237fc512f34c6cc9a551ee9e619e3aba0b53c0e1d0166f1b0a705d8062fad6e5e901ae375ef4c21debd7528de2d022c6a443f8f8379deb457fc03ee2e7",
+      "telefono": "+56 9 1000 0002",
+      "rol": "RECEPCIONISTA",
+      "activo": true
+    },
+    {
+      "id": 3,
+      "nombreCompleto": "Cliente Prueba QA",
+      "email": "cliente@qa.cl",
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$c119187b4ab6ddbdaef1adc8acae0adc$44fa71237fc512f34c6cc9a551ee9e619e3aba0b53c0e1d0166f1b0a705d8062fad6e5e901ae375ef4c21debd7528de2d022c6a443f8f8379deb457fc03ee2e7",
+      "telefono": "+56 9 1000 0003",
+      "rol": "CLIENTE",
+      "activo": true
+    }
+  ],
+  "sectores": [
+    {
+      "id": 1,
+      "nombre": "Salón general",
+      "capacidadMaxima": 40,
+      "activo": true
+    },
+    {
+      "id": 2,
+      "nombre": "Familiar",
+      "capacidadMaxima": 30,
+      "activo": true
+    },
+    {
+      "id": 3,
+      "nombre": "Terraza",
+      "capacidadMaxima": 24,
+      "activo": true
+    },
+    {
+      "id": 4,
+      "nombre": "Eventos",
+      "capacidadMaxima": 50,
+      "activo": true
+    }
+  ],
+  "mesas": [
+    {
+      "id": 1,
+      "sectorId": 1,
+      "numeroMesa": "M-01",
+      "capacidadMin": 2,
+      "capacidadMax": 2,
+      "estado": "DISPONIBLE"
+    },
+    {
+      "id": 2,
+      "sectorId": 1,
+      "numeroMesa": "M-02",
+      "capacidadMin": 2,
+      "capacidadMax": 4,
+      "estado": "OCUPADA"
+    },
+    {
+      "id": 3,
+      "sectorId": 1,
+      "numeroMesa": "M-03",
+      "capacidadMin": 4,
+      "capacidadMax": 6,
+      "estado": "DISPONIBLE"
+    },
+    {
+      "id": 4,
+      "sectorId": 1,
+      "numeroMesa": "M-05",
+      "capacidadMin": 2,
+      "capacidadMax": 4,
+      "estado": "DISPONIBLE"
+    },
+    {
+      "id": 5,
+      "sectorId": 2,
+      "numeroMesa": "M-06",
+      "capacidadMin": 4,
+      "capacidadMax": 8,
+      "estado": "DISPONIBLE"
+    },
+    {
+      "id": 6,
+      "sectorId": 2,
+      "numeroMesa": "M-10",
+      "capacidadMin": 6,
+      "capacidadMax": 10,
+      "estado": "DISPONIBLE"
+    },
+    {
+      "id": 7,
+      "sectorId": 3,
+      "numeroMesa": "M-07",
+      "capacidadMin": 2,
+      "capacidadMax": 4,
+      "estado": "DISPONIBLE"
+    },
+    {
+      "id": 8,
+      "sectorId": 3,
+      "numeroMesa": "M-08",
+      "capacidadMin": 2,
+      "capacidadMax": 4,
+      "estado": "DISPONIBLE"
+    },
+    {
+      "id": 9,
+      "sectorId": 3,
+      "numeroMesa": "M-09",
+      "capacidadMin": 4,
+      "capacidadMax": 6,
+      "estado": "DISPONIBLE"
+    },
+    {
+      "id": 10,
+      "sectorId": 3,
+      "numeroMesa": "M-12",
+      "capacidadMin": 2,
+      "capacidadMax": 4,
+      "estado": "DISPONIBLE"
+    },
+    {
+      "id": 11,
+      "sectorId": 3,
+      "numeroMesa": "M-14",
+      "capacidadMin": 4,
+      "capacidadMax": 8,
+      "estado": "DISPONIBLE"
+    },
+    {
+      "id": 12,
+      "sectorId": 3,
+      "numeroMesa": "M-15",
+      "capacidadMin": 4,
+      "capacidadMax": 8,
+      "estado": "DISPONIBLE"
+    },
+    {
+      "id": 13,
+      "sectorId": 4,
+      "numeroMesa": "M-16",
+      "capacidadMin": 8,
+      "capacidadMax": 16,
+      "estado": "DISPONIBLE"
+    },
+    {
+      "id": 14,
+      "sectorId": 4,
+      "numeroMesa": "M-17",
+      "capacidadMin": 10,
+      "capacidadMax": 20,
+      "estado": "DISPONIBLE"
+    }
+  ],
+  "reservas": [
+    {
+      "id": 1,
+      "codigoReserva": "SDS-7D87F1",
+      "usuarioId": 3,
+      "nombreCliente": "Cliente Prueba QA",
+      "emailCliente": "cliente@qa.cl",
+      "telefonoCliente": "+56 9 1000 0003",
+      "sectorId": 3,
+      "mesaId": 7,
+      "fechaReserva": "2026-12-20",
+      "horaInicio": "20:00",
+      "horaFin": "22:00",
+      "cantidadPersonas": 4,
+      "estado": "CONFIRMADA",
+      "observaciones": "Alergia a los frutos secos",
+      "opcionesEspeciales": [
+        "Silla para niños"
+      ],
+      "origen": "Web",
+      "comprobanteEnviado": true,
+      "horaLlegadaReal": null,
+      "atrasadoDesde": null,
+      "requiereNotificacionReubicacion": false
+    },
+    {
+      "id": 2,
+      "codigoReserva": "SDS-3C86DA",
+      "usuarioId": null,
+      "nombreCliente": "Jorge Pinto",
+      "emailCliente": "jorge.pinto@correo.cl",
+      "telefonoCliente": "+56 9 1111 2222",
+      "sectorId": 1,
+      "mesaId": 2,
+      "fechaReserva": "2026-12-20",
+      "horaInicio": "21:00",
+      "horaFin": "23:00",
+      "cantidadPersonas": 2,
+      "estado": "PRESENTE",
+      "observaciones": "",
+      "opcionesEspeciales": [],
+      "origen": "Mesón",
+      "comprobanteEnviado": true,
+      "horaLlegadaReal": "2026-12-08T19:06:36.317Z",
+      "atrasadoDesde": null,
+      "requiereNotificacionReubicacion": false
+    },
+    {
+      "id": 3,
+      "codigoReserva": "SDS-OCT001",
+      "nombreCliente": "Valentina Soto",
+      "emailCliente": "valentina@correo.cl",
+      "telefonoCliente": "",
+      "sectorId": 3,
+      "mesaId": 8,
+      "fechaReserva": "2026-10-15",
+      "horaInicio": "20:00",
+      "horaFin": "22:00",
+      "cantidadPersonas": 4,
+      "estado": "COMPLETADO",
+      "observaciones": "",
+      "opcionesEspeciales": [],
+      "origen": "Web",
+      "comprobanteEnviado": false,
+      "horaLlegadaReal": null,
+      "atrasadoDesde": null,
+      "requiereNotificacionReubicacion": false
+    },
+    {
+      "id": 4,
+      "codigoReserva": "SDS-OCT002",
+      "nombreCliente": "Matías Vera",
+      "emailCliente": "matias@correo.cl",
+      "telefonoCliente": "",
+      "sectorId": 1,
+      "mesaId": 3,
+      "fechaReserva": "2026-10-18",
+      "horaInicio": "21:00",
+      "horaFin": "23:00",
+      "cantidadPersonas": 6,
+      "estado": "NO_SHOW",
+      "observaciones": "",
+      "opcionesEspeciales": [],
+      "origen": "Web",
+      "comprobanteEnviado": false,
+      "horaLlegadaReal": null,
+      "atrasadoDesde": null,
+      "requiereNotificacionReubicacion": false
+    }
+  ],
+  "bloqueos_zonas": [],
+  "historial_auditoria": [
+    {
+      "id": 1,
+      "reservaId": 1,
+      "usuarioId": 3,
+      "accion": "CREACION_RESERVA",
+      "detalle": "Reserva SDS-7D87F1 confirmada en mesa M-07 (2026-12-20 20:00) origen=Web",
+      "fecha": "2026-12-08T19:06:36.313Z"
+    },
+    {
+      "id": 2,
+      "reservaId": 2,
+      "usuarioId": null,
+      "accion": "CREACION_RESERVA",
+      "detalle": "Reserva SDS-3C86DA confirmada en mesa M-02 (2026-12-20 21:00) origen=Mesón",
+      "fecha": "2026-12-08T19:06:36.316Z"
+    },
+    {
+      "id": 3,
+      "reservaId": 2,
+      "usuarioId": 2,
+      "accion": "CHECK_IN_PRESENTE",
+      "detalle": "Check-in registrado para SDS-3C86DA en mesa M-02 a las 2026-12-08T19:06:36.317Z",
+      "fecha": "2026-12-08T19:06:36.317Z"
+    },
+    {
+      "id": 4,
+      "reservaId": null,
+      "usuarioId": 3,
+      "accion": "ACCESO_DENEGADO_403",
+      "detalle": "Intento de acceso no autorizado a /api/admin/mesas con rol CLIENTE (bloqueado por RBAC)",
+      "fecha": "2026-12-08T19:06:36.320Z"
+    }
+  ]
+}
