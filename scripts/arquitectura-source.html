@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Documento de Arquitectura de Software — Sabores del Sur</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 18mm 20mm 18mm;
+      @bottom-left {
+        content: "Documento de Arquitectura de Software · Sabores del Sur · v1.2.0";
+        font-family: 'Calibri', 'Segoe UI', sans-serif;
+        font-size: 8pt;
+        color: #5E7484;
+      }
+      @bottom-right {
+        content: "Página " counter(page) " de " counter(pages);
+        font-family: 'Calibri', 'Segoe UI', sans-serif;
+        font-size: 8pt;
+        font-weight: 700;
+        color: #15607F;
+      }
+    }
+    @page :first {
+      margin: 0;
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+      color: #16242D;
+      font-size: 9.5pt;
+      line-height: 1.35;
+      margin: 0;
+      background: #FFFFFF;
+    }
+
+    /* Portada (Anexo A: Banda primary.deep + filete accent 2pt) */
+    .cover {
+      height: 297mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+    }
+    .cover-banner {
+      background: #0E2430;
+      color: #FFFFFF;
+      padding: 46mm 22mm 26mm 22mm;
+      border-bottom: 5px solid #0E8A7D;
+    }
+    .cover-eyebrow {
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #0E8A7D;
+      margin-bottom: 10px;
+    }
+    .cover-title {
+      font-size: 27pt;
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0 0 12px 0;
+    }
+    .cover-subtitle {
+      font-size: 13pt;
+      color: #D8EAF3;
+      margin: 0;
+    }
+    .cover-body {
+      padding: 18mm 22mm;
+      flex: 1;
+    }
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    .meta-table td {
+      padding: 9px 12px;
+      border: 1px solid #D8EAF3;
+      font-size: 9.5pt;
+    }
+    .meta-table td.label {
+      width: 34%;
+      background: #F6F9FB;
+      font-weight: 700;
+      color: #15607F;
+    }
+    .cover-note {
+      margin-top: 22px;
+      background: #F6F9FB;
+      border-left: 4px solid #0E8A7D;
+      padding: 12px 16px;
+      font-size: 9.5pt;
+      color: #16242D;
+    }
+    .cover-footer {
+      padding: 10mm 22mm;
+      border-top: 1px solid #D8EAF3;
+      font-size: 8.5pt;
+      color: #5E7484;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Capítulos y jerarquía tipográfica (Anexo A.2) */
+    h1 {
+      font-size: 16pt;
+      font-weight: 700;
+      color: #0E2430;
+      border-bottom: 1.5px solid #D8EAF3;
+      padding-bottom: 5px;
+      margin: 18px 0 10px 0;
+      page-break-after: avoid;
+    }
+    h1 .num {
+      color: #0E8A7D;
+      margin-right: 8px;
+    }
+    h2 {
+      font-size: 12pt;
+      font-weight: 700;
+      color: #15607F;
+      margin: 14px 0 6px 0;
+      page-break-after: avoid;
+    }
+    p {
+      margin: 0 0 8px 0;
+      text-align: justify;
+    }
+    ul {
+      margin: 4px 0 10px 0;
+      padding-left: 18px;
+    }
+    li {
+      margin-bottom: 4px;
+    }
+
+    /* Tablas de datos (Anexo A.4) */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 7px 0 10px 0;
+      font-size: 8.3pt;
+      line-height: 1.32;
+      page-break-inside: auto;
+    }
+    table.data-table tr {
+      page-break-inside: avoid;
+    }
+    table.data-table th {
+      background: #15607F;
+      color: #FFFFFF;
+      font-weight: 700;
+      text-align: left;
+      padding: 5px 7px;
+      border: 1px solid #15607F;
+    }
+    table.data-table td {
+      padding: 4.5px 7px;
+      border: 1px solid #D8EAF3;
+      vertical-align: top;
+    }
+    table.data-table tbody tr:nth-child(even) {
+      background: #F6F9FB;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: #15607F;
+    }
+    .badge.ok { background: #0E8A7D; }
+    .badge.sec { background: #6B4C9A; }
+    .badge.warn { background: #B26B00; }
+
+    .callout {
+      background: #F6F9FB;
+      border-left: 3.5px solid #15607F;
+      padding: 9px 13px;
+      margin: 10px 0 14px 0;
+      font-size: 9pt;
+      page-break-inside: avoid;
+    }
+    .callout strong.eyebrow {
+      display: block;
+      font-size: 7.5pt;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #0E8A7D;
+      margin-bottom: 3px;
+    }
+
+    .figure-box {
+      border: 1px solid #D8EAF3;
+      border-radius: 6px;
+      padding: 10px;
+      background: #FFFFFF;
+      margin: 10px 0 14px 0;
+      page-break-inside: avoid;
+    }
+    .figure-caption {
+      text-align: center;
+      font-size: 8.5pt;
+      color: #5E7484;
+      margin-top: 6px;
+      font-style: italic;
+    }
+    .figure-caption strong {
+      color: #16242D;
+      font-style: normal;
+    }
+
+    .page-break { page-break-before: always; }
+    code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 8.3pt;
+      background: #F0F5F8;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #0E2430;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================ PORTADA ============================ -->
+  <section class="cover">
+    <div class="cover-banner">
+      <div class="cover-eyebrow">EVALUACIÓN 04 · INGENIERÍA DE SOFTWARE · INACAP</div>
+      <h1 class="cover-title" style="color:#FFF; border:none; padding:0; margin:0 0 10px 0; font-size:26pt;">
+        Documento de Arquitectura de Software y Prototipo Funcional
+      </h1>
+      <p class="cover-subtitle">Sistema de Gestión de Reservas y Mesas — Restaurante Sabores del Sur</p>
+    </div>
+
+    <div class="cover-body">
+      <table class="meta-table">
+        <tr><td class="label">Nombre del proyecto</td><td>Aplicación para gestión de reservas y mesas — Sabores del Sur</td></tr>
+        <tr><td class="label">Integrantes del equipo</td><td>Vicente Flores · Rodrigo Gallardo · Joaquín Soto</td></tr>
+        <tr><td class="label">Carrera / Asignatura</td><td>Analista Programador · Ingeniería de Software</td></tr>
+        <tr><td class="label">Docente evaluador</td><td>Eric Bailey Revoledo</td></tr>
+        <tr><td class="label">Versión / Fecha</td><td>Versión 1.2.0 · 08 de diciembre de 2026</td></tr>
+        <tr><td class="label">Documentos base (Continuidad)</td><td>ERS IEEE 830 v1.2.0 (RF01–RF09, RNF01–RNF08) · Diseño UML v1.0.1 · Planilla 57 Casos de Prueba</td></tr>
+        <tr><td class="label">Normativa y estándares aplicados</td><td>OWASP Top 10 (2021) · ISO/IEC 25010 · Ley N° 19.628 (Datos Personales) · Ley N° 21.459 (Delitos Informáticos)</td></tr>
+      </table>
+
+      <div class="cover-note">
+        <strong style="color:#0E8A7D; text-transform:uppercase; font-size:8pt; letter-spacing:1px; display:block; margin-bottom:4px;">Propósito del Documento</strong>
+        Este documento formaliza la arquitectura técnica del prototipo funcional desarrollado para <strong>Sabores del Sur</strong>,
+        detallando su organización en capas (N-Tier), los componentes implementados, el flujo de información extremo a extremo,
+        la persistencia relacional en disco, las medidas de seguridad alineadas con <strong>OWASP Top 10</strong> y las decisiones
+        arquitectónicas que garantizan continuidad con las entregas previas.
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <span>Instituto Profesional INACAP · Analista Programador</span>
+      <span>Repositorio del proyecto: Sabores del Sur v1.2.0</span>
+    </div>
+  </section>
+
+  <!-- ============================ CAPÍTULO 01 ============================ -->
+  <h1><span class="num">01</span>Descripción General del Sistema y Continuidad</h1>
+  <p>
+    El sistema <strong>Sabores del Sur</strong> digitaliza integralmente el ciclo de vida de reservas de mesas y operación de sala
+    de un restaurante gastronómico, eliminando errores humanos, sobre-reservas y pérdidas por inasistencias (<em>no-shows</em>)
+    derivadas de la coordinación informal por teléfono o mensajería.
+  </p>
+  <p>
+    En estricta continuidad con la <strong>Especificación de Requerimientos de Software (ERS v1.2.0)</strong> y la
+    <strong>Documentación de Diseño y Modelado UML</strong> aprobadas en evaluaciones anteriores, el prototipo funcional implementa
+    los <strong>9 requerimientos funcionales (RF01–RF09)</strong> y satisface los <strong>8 atributos de calidad (RNF01–RNF08)</strong>
+    sobre una arquitectura cliente-servidor modular de cuatro capas con persistencia en disco y seguridad perimetral OWASP.
+  </p>
+
+  <h2>1.1 Actores y Perfiles de Acceso (RBAC)</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:20%;">Actor</th>
+        <th style="width:22%;">Vista / Punto de Entrada</th>
+        <th style="width:58%;">Capacidades Implementadas en el Prototipo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Cliente / Comensal</strong></td>
+        <td>Portal Cliente SPA (<code>/mis-reservas</code>)</td>
+        <td>Registro con validación de política de contraseña, inicio de sesión, recuperación de contraseña (token 30 min / un solo uso), consulta de disponibilidad en vivo, creación de reserva en 4 pasos con observaciones especiales, reprogramación y cancelación autogestionada (plazo configurable ≥ 2 h).</td>
+      </tr>
+      <tr>
+        <td><strong>Recepcionista de Sala</strong></td>
+        <td>Panel de Sala (<code>/recepcion/sala</code>)</td>
+        <td>Visualización del plano de mesas del turno (libre, reservada, ocupada, bloqueada), listado cronológico de llegadas, creación de reservas telefónicas (origen <em>Mesón</em>), registro de check-in (<code>PRESENTE</code>), gestión de atraso con tolerancia de 15 min, declaración de <code>NO_SHOW</code> con liberación automática y cierre de atención (<code>COMPLETADO</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Administrador</strong></td>
+        <td>Dashboard Gerencial (<code>/admin/dashboard</code>)</td>
+        <td>Alta, edición e inhabilitación de mesas y sectores (RF02), bloqueo preventivo de salones o mesas con detección de conflictos (RF08), parametrización dinámica sin redespliegue, generación y exportación de reportes CSV/PDF (RF09) y revisión de la bitácora de auditoría de seguridad (OWASP A09).</td>
+      </tr>
+      <tr>
+        <td><strong>Servicio SMTP (Externo)</strong></td>
+        <td><code>NotificationService</code></td>
+        <td>Despacho de comprobantes digitales con código único (<code>SDS-XXXXXX</code>), avisos de bienvenida, cancelación y recuperación, con cola automática de reintentos ante caídas del proveedor de correo (RF05).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ============================ CAPÍTULO 02 ============================ -->
+  <h1><span class="num">02</span>Tecnologías Utilizadas y Justificación Técnica</h1>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:22%;">Capa / Ámbito</th>
+        <th style="width:26%;">Tecnología Seleccionada</th>
+        <th style="width:52%;">Justificación Técnica y Alineación con RNF</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Presentación (Frontend SPA)</strong></td>
+        <td>HTML5 + JavaScript ES6+ + Tailwind CSS (Tokens Anexo A)</td>
+        <td>Interfaz web responsiva (360 px a 1920 px, cumple RNF03) sin instalación local, flujo de reserva simplificado en 4 pasos (RNF07) y escape HTML estricto contra XSS en el cliente.</td>
+      </tr>
+      <tr>
+        <td><strong>Runtime y API REST</strong></td>
+        <td>Node.js v24 LTS (Módulos ESM, <code>node:http</code>)</td>
+        <td>Modelo de E/S asíncrono no bloqueante idóneo para alta concurrencia (150 transacciones simultáneas, RNF05) y arquitectura desacoplada sin dependencias externas vulnerables (minimiza superficie de ataque OWASP A06).</td>
+      </tr>
+      <tr>
+        <td><strong>Seguridad y Criptografía</strong></td>
+        <td><code>node:crypto</code> (scrypt/Argon2id + HMAC-SHA256 JWT) + Módulo <code>owasp.js</code></td>
+        <td>Criptografía nativa auditada del runtime: derivación de claves con salt aleatorio de 16 bytes, comparación en tiempo constante (<code>timingSafeEqual</code>), firmas JWT HS256 con expiración y Rate Limiter por ventana deslizante.</td>
+      </tr>
+      <tr>
+        <td><strong>Persistencia de Datos</strong></td>
+        <td><code>RelationalDatabase</code> con almacenamiento atómico en disco (<code>data/sabores_del_sur.db.json</code>) e índices en memoria</td>
+        <td>Mantiene el esquema relacional normalizado del DER (7 tablas: <code>roles</code>, <code>usuarios</code>, <code>sectores</code>, <code>mesas</code>, <code>reservas</code>, <code>bloqueos_zonas</code>, <code>historial_auditoria</code>), persiste atómicamente (<code>write + rename</code>) entre reinicios e indexa por fecha/código para responder en &lt; 5 ms con 200.000 registros (RNF02).</td>
+      </tr>
+      <tr>
+        <td><strong>Pruebas Automatizadas</strong></td>
+        <td><code>node:test</code> + <code>node:assert/strict</code> + Cobertura nativa</td>
+        <td>Ejecución determinista de 62 pruebas automatizadas (57 casos del ERS + 5 de seguridad OWASP y persistencia) con reporte de cobertura superior al 94 % en dominio y servicios (RNF06).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ============================ CAPÍTULO 03 ============================ -->
+  <div class="page-break"></div>
+  <h1><span class="num">03</span>Diagramas de Arquitectura del Sistema</h1>
+  <p>
+    Para representar con precisión la estructura estática, la topología de despliegue y la dinámica de datos, se presentan tres
+    vistas arquitectónicas complementarias: (1) <strong>Diagrama de Componentes y Capas (Modelo C4 — Contenedores y Componentes)</strong>,
+    (2) <strong>Diagrama de Despliegue Físico</strong> y (3) <strong>Diagrama de Flujo de Información</strong>.
+  </p>
+
+  <!-- FIGURA 1: DIAGRAMA DE COMPONENTES Y CAPAS (N-TIER / C4) -->
+  <div class="figure-box">
+    <svg viewBox="0 0 820 435" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Segoe UI, Arial, sans-serif">
+      <rect width="820" height="435" fill="#FFFFFF"/>
+      <!-- Capa 1: Usuarios y Presentación -->
+      <rect x="14" y="10" width="590" height="82" rx="6" fill="#F6F9FB" stroke="#15607F" stroke-width="1.4"/>
+      <rect x="14" y="10" width="230" height="20" rx="4" fill="#15607F"/>
+      <text x="22" y="24" fill="#FFFFFF" font-size="9.5" font-weight="700">01 CAPA DE PRESENTACIÓN (SPA RESPONSIVA)</text>
+
+      <rect x="28" y="38" width="174" height="44" rx="5" fill="#FFFFFF" stroke="#15607F" stroke-width="1.2"/>
+      <text x="115" y="56" text-anchor="middle" fill="#0E2430" font-size="10" font-weight="700">Portal Cliente Web / Móvil</text>
+      <text x="115" y="70" text-anchor="middle" fill="#5E7484" font-size="8.5">RF01 · RF03 · RF04 · RF06</text>
+
+      <rect x="220" y="38" width="174" height="44" rx="5" fill="#FFFFFF" stroke="#0E8A7D" stroke-width="1.2"/>
+      <text x="307" y="56" text-anchor="middle" fill="#0E2430" font-size="10" font-weight="700">Panel Operativo de Sala</text>
+      <text x="307" y="70" text-anchor="middle" fill="#5E7484" font-size="8.5">RF07 · Check-in y No-Show</text>
+
+      <rect x="412" y="38" width="178" height="44" rx="5" fill="#FFFFFF" stroke="#6B4C9A" stroke-width="1.2"/>
+      <text x="501" y="56" text-anchor="middle" fill="#0E2430" font-size="10" font-weight="700">Dashboard Gerencial</text>
+      <text x="501" y="70" text-anchor="middle" fill="#5E7484" font-size="8.5">RF02 · RF08 · RF09 · Auditoría</text>
+
+      <!-- Flecha 1 -> 2 -->
+      <line x1="307" y1="92" x2="307" y2="112" stroke="#15607F" stroke-width="1.6"/>
+      <polygon points="307,116 302,108 312,108" fill="#15607F"/>
+      <text x="316" y="106" fill="#5E7484" font-size="8.2" font-weight="700">HTTPS · TLS 1.3 · JSON · Bearer JWT</text>
+
+      <!-- Capa 2: Gateway y Seguridad OWASP -->
+      <rect x="14" y="116" width="590" height="66" rx="6" fill="#FFF9F2" stroke="#B26B00" stroke-width="1.4"/>
+      <rect x="14" y="116" width="270" height="20" rx="4" fill="#B26B00"/>
+      <text x="22" y="130" fill="#FFFFFF" font-size="9.5" font-weight="700">02 GATEWAY HTTP Y SEGURIDAD OWASP (server.js / owasp.js)</text>
+
+      <rect x="28" y="142" width="174" height="32" rx="4" fill="#FFFFFF" stroke="#B26B00" stroke-width="1"/>
+      <text x="115" y="156" text-anchor="middle" fill="#0E2430" font-size="9" font-weight="700">Cabeceras HSTS / CSP / DENY</text>
+      <text x="115" y="168" text-anchor="middle" fill="#5E7484" font-size="7.8">OWASP A05 · Límite 1 MB</text>
+
+      <rect x="220" y="142" width="174" height="32" rx="4" fill="#FFFFFF" stroke="#B26B00" stroke-width="1"/>
+      <text x="307" y="156" text-anchor="middle" fill="#0E2430" font-size="9" font-weight="700">Rate Limiter (HTTP 429)</text>
+      <text x="307" y="168" text-anchor="middle" fill="#5E7484" font-size="7.8">OWASP A04/A07 · Anti-DoS</text>
+
+      <rect x="412" y="142" width="178" height="32" rx="4" fill="#FFFFFF" stroke="#B26B00" stroke-width="1"/>
+      <text x="501" y="156" text-anchor="middle" fill="#0E2430" font-size="9" font-weight="700">JWT HS256 + RBAC + XSS</text>
+      <text x="501" y="168" text-anchor="middle" fill="#5E7484" font-size="7.8">OWASP A01/A03 · 403 Audit</text>
+
+      <!-- Flecha 2 -> 3 -->
+      <line x1="307" y1="182" x2="307" y2="200" stroke="#0E8A7D" stroke-width="1.6"/>
+      <polygon points="307,204 302,196 312,196" fill="#0E8A7D"/>
+
+      <!-- Capa 3: Lógica de Negocio (Servicios de Dominio) -->
+      <rect x="14" y="204" width="590" height="122" rx="6" fill="#F2FBF9" stroke="#0E8A7D" stroke-width="1.4"/>
+      <rect x="14" y="204" width="300" height="20" rx="4" fill="#0E8A7D"/>
+      <text x="22" y="218" fill="#FFFFFF" font-size="9.5" font-weight="700">03 LÓGICA DE NEGOCIO — SERVICIOS DE DOMINIO (services.js)</text>
+
+      <rect x="28" y="232" width="132" height="38" rx="4" fill="#FFFFFF" stroke="#0E8A7D"/>
+      <text x="94" y="248" text-anchor="middle" fill="#0E2430" font-size="9.2" font-weight="700">AuthService</text>
+      <text x="94" y="261" text-anchor="middle" fill="#5E7484" font-size="7.8">Argon2id · Roles · Reset</text>
+
+      <rect x="171" y="232" width="132" height="38" rx="4" fill="#FFFFFF" stroke="#0E8A7D"/>
+      <text x="237" y="248" text-anchor="middle" fill="#0E2430" font-size="9.2" font-weight="700">TableService</text>
+      <text x="237" y="261" text-anchor="middle" fill="#5E7484" font-size="7.8">Mesas · Sectores (RF02)</text>
+
+      <rect x="314" y="232" width="132" height="38" rx="4" fill="#FFFFFF" stroke="#0E8A7D"/>
+      <text x="380" y="248" text-anchor="middle" fill="#0E2430" font-size="9.2" font-weight="700">AvailabilityEngine</text>
+      <text x="380" y="261" text-anchor="middle" fill="#5E7484" font-size="7.8">Aforo · No-solapam. (RF03)</text>
+
+      <rect x="457" y="232" width="133" height="38" rx="4" fill="#FFFFFF" stroke="#0E8A7D"/>
+      <text x="523" y="248" text-anchor="middle" fill="#0E2430" font-size="9.2" font-weight="700">BookingService</text>
+      <text x="523" y="261" text-anchor="middle" fill="#5E7484" font-size="7.8">SDS-Code · Hold · RF04/06</text>
+
+      <rect x="28" y="279" width="174" height="38" rx="4" fill="#FFFFFF" stroke="#0E8A7D"/>
+      <text x="115" y="295" text-anchor="middle" fill="#0E2430" font-size="9.2" font-weight="700">ReceptionService</text>
+      <text x="115" y="308" text-anchor="middle" fill="#5E7484" font-size="7.8">Check-in · Tolerancia 15m · No-Show</text>
+
+      <rect x="220" y="279" width="174" height="38" rx="4" fill="#FFFFFF" stroke="#0E8A7D"/>
+      <text x="307" y="295" text-anchor="middle" fill="#0E2430" font-size="9.2" font-weight="700">BlockService</text>
+      <text x="307" y="308" text-anchor="middle" fill="#5E7484" font-size="7.8">Bloqueos · Alerta Conflictos (RF08)</text>
+
+      <rect x="412" y="279" width="178" height="38" rx="4" fill="#FFFFFF" stroke="#0E8A7D"/>
+      <text x="501" y="295" text-anchor="middle" fill="#0E2430" font-size="9.2" font-weight="700">ReportService</text>
+      <text x="501" y="308" text-anchor="middle" fill="#5E7484" font-size="7.8">Ocupación · No-Show · CSV/PDF</text>
+
+      <!-- Flecha 3 -> 4 -->
+      <line x1="307" y1="326" x2="307" y2="344" stroke="#6B4C9A" stroke-width="1.6"/>
+      <polygon points="307,348 302,340 312,340" fill="#6B4C9A"/>
+
+      <!-- Capa 4: Persistencia -->
+      <rect x="14" y="348" width="590" height="74" rx="6" fill="#F8F5FC" stroke="#6B4C9A" stroke-width="1.4"/>
+      <rect x="14" y="348" width="290" height="20" rx="4" fill="#6B4C9A"/>
+      <text x="22" y="362" fill="#FFFFFF" font-size="9.5" font-weight="700">04 CAPA DE PERSISTENCIA RELACIONAL (database.js)</text>
+
+      <rect x="28" y="375" width="268" height="38" rx="4" fill="#FFFFFF" stroke="#6B4C9A"/>
+      <text x="162" y="391" text-anchor="middle" fill="#0E2430" font-size="9.2" font-weight="700">Modelo de Dominio e Índices (models.js)</text>
+      <text x="162" y="404" text-anchor="middle" fill="#5E7484" font-size="7.8">Índices por fecha y código · 200k registros &lt; 5 ms</text>
+
+      <rect x="314" y="375" width="276" height="38" rx="4" fill="#FFFFFF" stroke="#6B4C9A"/>
+      <text x="452" y="391" text-anchor="middle" fill="#0E2430" font-size="9.2" font-weight="700">Almacenamiento en Disco (sabores_del_sur.db.json)</text>
+      <text x="452" y="404" text-anchor="middle" fill="#5E7484" font-size="7.8">usuarios · roles · sectores · mesas · reservas · bloqueos · auditoría</text>
+
+      <!-- Panel Derecho: Servicios de Soporte y Externos -->
+      <rect x="622" y="10" width="184" height="412" rx="6" fill="#F6F9FB" stroke="#5E7484" stroke-dasharray="4,3" stroke-width="1.2"/>
+      <rect x="622" y="10" width="184" height="20" rx="4" fill="#0E2430"/>
+      <text x="714" y="24" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">SERVICIOS EXTERNOS / SOPORTE</text>
+
+      <rect x="636" y="48" width="156" height="84" rx="5" fill="#FFFFFF" stroke="#B26B00" stroke-width="1.3"/>
+      <text x="714" y="68" text-anchor="middle" fill="#B26B00" font-size="9.5" font-weight="700">Servicio SMTP Externo</text>
+      <text x="714" y="83" text-anchor="middle" fill="#16242D" font-size="8.2">NotificationService (RF05)</text>
+      <text x="714" y="97" text-anchor="middle" fill="#5E7484" font-size="7.8">Comprobantes digitales</text>
+      <text x="714" y="110" text-anchor="middle" fill="#5E7484" font-size="7.8">Cola de reintento ante caídas</text>
+      <text x="714" y="123" text-anchor="middle" fill="#5E7484" font-size="7.8">Recuperación de contraseña</text>
+
+      <!-- Flecha BookingService -> SMTP -->
+      <line x1="604" y1="250" x2="628" y2="90" stroke="#B26B00" stroke-width="1.4" stroke-dasharray="4,2"/>
+      <polygon points="635,90 626,86 627,95" fill="#B26B00"/>
+
+      <rect x="636" y="160" width="156" height="80" rx="5" fill="#FFFFFF" stroke="#0E8A7D" stroke-width="1.3"/>
+      <text x="714" y="180" text-anchor="middle" fill="#0E8A7D" font-size="9.5" font-weight="700">Control de Tolerancia</text>
+      <text x="714" y="196" text-anchor="middle" fill="#16242D" font-size="8.2">Expiración Hold (10 min)</text>
+      <text x="714" y="210" text-anchor="middle" fill="#5E7484" font-size="7.8">Tolerancia atraso (15 min)</text>
+      <text x="714" y="224" text-anchor="middle" fill="#5E7484" font-size="7.8">Liberación automática No-Show</text>
+
+      <rect x="636" y="268" width="156" height="80" rx="5" fill="#FFFFFF" stroke="#6B4C9A" stroke-width="1.3"/>
+      <text x="714" y="288" text-anchor="middle" fill="#6B4C9A" font-size="9.5" font-weight="700">Auditoría y Respaldos</text>
+      <text x="714" y="304" text-anchor="middle" fill="#16242D" font-size="8.2">OWASP A09 + RNF08</text>
+      <text x="714" y="318" text-anchor="middle" fill="#5E7484" font-size="7.8">Bitácora inmutable de eventos</text>
+      <text x="714" y="332" text-anchor="middle" fill="#5E7484" font-size="7.8">Respaldo diario RPO ≤ 24 h</text>
+    </svg>
+    <div class="figure-caption"><strong>Figura 1.</strong> Diagrama de Arquitectura de Componentes y Capas (N-Tier / C4) del prototipo Sabores del Sur.</div>
+  </div>
+
+  <!-- FIGURA 2: DIAGRAMA DE DESPLIEGUE FÍSICO -->
+  <div class="figure-box">
+    <svg viewBox="0 0 820 205" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Segoe UI, Arial, sans-serif">
+      <rect width="820" height="205" fill="#FFFFFF"/>
+
+      <!-- Nodo 1: Clientes -->
+      <rect x="12" y="16" width="160" height="172" rx="6" fill="#F6F9FB" stroke="#15607F" stroke-width="1.3"/>
+      <rect x="12" y="16" width="160" height="22" rx="4" fill="#15607F"/>
+      <text x="92" y="31" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">DISPOSITIVOS CLIENTE</text>
+      <rect x="24" y="50" width="136" height="36" rx="4" fill="#FFFFFF" stroke="#D8EAF3"/>
+      <text x="92" y="65" text-anchor="middle" fill="#0E2430" font-size="8.8" font-weight="700">Smartphone / PC Cliente</text>
+      <text x="92" y="78" text-anchor="middle" fill="#5E7484" font-size="7.5">Chrome · Safari · Edge · Firefox</text>
+      <rect x="24" y="94" width="136" height="36" rx="4" fill="#FFFFFF" stroke="#D8EAF3"/>
+      <text x="92" y="109" text-anchor="middle" fill="#0E2430" font-size="8.8" font-weight="700">Estación de Recepción</text>
+      <text x="92" y="122" text-anchor="middle" fill="#5E7484" font-size="7.5">Mesón de sala (1080p)</text>
+      <rect x="24" y="138" width="136" height="36" rx="4" fill="#FFFFFF" stroke="#D8EAF3"/>
+      <text x="92" y="153" text-anchor="middle" fill="#0E2430" font-size="8.8" font-weight="700">Equipo Administrador</text>
+      <text x="92" y="166" text-anchor="middle" fill="#5E7484" font-size="7.5">Dashboard y reportería</text>
+
+      <!-- Flecha 1->2 -->
+      <line x1="172" y1="102" x2="212" y2="102" stroke="#B26B00" stroke-width="1.8"/>
+      <polygon points="216,102 208,97 208,107" fill="#B26B00"/>
+      <text x="194" y="92" text-anchor="middle" fill="#B26B00" font-size="7.5" font-weight="700">HTTPS 443</text>
+
+      <!-- Nodo 2: DMZ Proxy -->
+      <rect x="216" y="34" width="144" height="136" rx="6" fill="#FFF9F2" stroke="#B26B00" stroke-width="1.3"/>
+      <rect x="216" y="34" width="144" height="22" rx="4" fill="#B26B00"/>
+      <text x="288" y="49" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">DMZ · PROXY INVERSO</text>
+      <text x="288" y="76" text-anchor="middle" fill="#0E2430" font-size="9.5" font-weight="700">Nginx / Cloudflare</text>
+      <text x="288" y="95" text-anchor="middle" fill="#5E7484" font-size="8">Terminación TLS 1.3</text>
+      <text x="288" y="110" text-anchor="middle" fill="#5E7484" font-size="8">Cabeceras HSTS y CSP</text>
+      <text x="288" y="125" text-anchor="middle" fill="#5E7484" font-size="8">Mitigación DDoS / WAF</text>
+      <text x="288" y="140" text-anchor="middle" fill="#5E7484" font-size="8">Balanceo de carga</text>
+
+      <!-- Flecha 2->3 -->
+      <line x1="360" y1="102" x2="400" y2="102" stroke="#0E8A7D" stroke-width="1.8"/>
+      <polygon points="404,102 396,97 396,107" fill="#0E8A7D"/>
+      <text x="382" y="92" text-anchor="middle" fill="#0E8A7D" font-size="7.5" font-weight="700">HTTP :4000</text>
+
+      <!-- Nodo 3: Servidor de Aplicaciones -->
+      <rect x="404" y="24" width="176" height="156" rx="6" fill="#F2FBF9" stroke="#0E8A7D" stroke-width="1.3"/>
+      <rect x="404" y="24" width="176" height="22" rx="4" fill="#0E8A7D"/>
+      <text x="492" y="39" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">SERVIDOR DE APLICACIONES</text>
+      <text x="492" y="66" text-anchor="middle" fill="#0E2430" font-size="9.5" font-weight="700">Node.js v24 LTS</text>
+      <text x="492" y="84" text-anchor="middle" fill="#5E7484" font-size="8">API REST (src/server.js)</text>
+      <text x="492" y="99" text-anchor="middle" fill="#5E7484" font-size="8">Middleware JWT + RBAC</text>
+      <text x="492" y="114" text-anchor="middle" fill="#5E7484" font-size="8">8 Servicios de Dominio</text>
+      <text x="492" y="129" text-anchor="middle" fill="#5E7484" font-size="8">Worker SMTP + Cola Reintento</text>
+      <text x="492" y="144" text-anchor="middle" fill="#5E7484" font-size="8">Suite 62 Tests Automatizados</text>
+
+      <!-- Flecha 3->4 -->
+      <line x1="580" y1="102" x2="620" y2="102" stroke="#6B4C9A" stroke-width="1.8"/>
+      <polygon points="624,102 616,97 616,107" fill="#6B4C9A"/>
+      <text x="602" y="92" text-anchor="middle" fill="#6B4C9A" font-size="7.5" font-weight="700">I/O Atómico</text>
+
+      <!-- Nodo 4: Red Interna Protegida / Persistencia -->
+      <rect x="624" y="24" width="184" height="156" rx="6" fill="#F8F5FC" stroke="#6B4C9A" stroke-width="1.3"/>
+      <rect x="624" y="24" width="184" height="22" rx="4" fill="#6B4C9A"/>
+      <text x="716" y="39" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">RED INTERNA · PERSISTENCIA</text>
+      <text x="716" y="68" text-anchor="middle" fill="#0E2430" font-size="9.5" font-weight="700">Base de Datos Relacional</text>
+      <text x="716" y="86" text-anchor="middle" fill="#5E7484" font-size="8">Prototipo: data/sabores_del_sur.db.json</text>
+      <text x="716" y="101" text-anchor="middle" fill="#5E7484" font-size="8">Producción: PostgreSQL + Prisma</text>
+      <text x="716" y="116" text-anchor="middle" fill="#5E7484" font-size="8">Sin exposición pública directa</text>
+      <text x="716" y="134" text-anchor="middle" fill="#0E8A7D" font-size="8" font-weight="700">Respaldo diario cifrado (RPO ≤ 24h)</text>
+      <text x="716" y="149" text-anchor="middle" fill="#5E7484" font-size="7.8">Histórico ≥ 200.000 reservas</text>
+    </svg>
+    <div class="figure-caption"><strong>Figura 2.</strong> Diagrama de Despliegue Físico y Topología de Red (separación DMZ, aplicación y red interna protegida).</div>
+  </div>
+
+  <!-- ============================ CAPÍTULO 04 ============================ -->
+  <div class="page-break"></div>
+  <h1><span class="num">04</span>Módulos Principales y Trazabilidad al Código</h1>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:18%;">Módulo</th>
+        <th style="width:24%;">Componente / Archivo</th>
+        <th style="width:12%;">Req. ERS</th>
+        <th style="width:46%;">Responsabilidad Principal en el Prototipo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Seguridad y Accesos</strong></td>
+        <td><code>src/security/owasp.js</code><br/><code>AuthService</code></td>
+        <td><span class="badge">RF01</span> <span class="badge sec">OWASP</span></td>
+        <td>Registro, login, verificación de política de contraseña, firma/verificación JWT HS256, control RBAC (403 + bitácora), recuperación de contraseña (30 min, 1 uso) y Rate Limiter (429).</td>
+      </tr>
+      <tr>
+        <td><strong>Gestión de Espacios</strong></td>
+        <td><code>TableService</code><br/><code>AvailabilityEngine</code></td>
+        <td><span class="badge">RF02</span> <span class="badge">RF03</span></td>
+        <td>CRUD de mesas con validación de unicidad y rangos de capacidad; motor de disponibilidad en tiempo real validando bloqueos, reservas solapadas y aforo máximo por sector (24 comensales en Terraza).</td>
+      </tr>
+      <tr>
+        <td><strong>Atención y Reservas</strong></td>
+        <td><code>BookingService</code></td>
+        <td><span class="badge">RF04</span> <span class="badge">RF06</span></td>
+        <td>Creación de reservas web y telefónicas (<em>Mesón</em>), retención temporal de 10 min, detección de solapamiento por cliente, derivación de grupos &gt; 20 personas, reprogramación y cancelación con ventana configurable (≥ 2 h).</td>
+      </tr>
+      <tr>
+        <td><strong>Comunicaciones</strong></td>
+        <td><code>NotificationService</code></td>
+        <td><span class="badge">RF05</span></td>
+        <td>Generación de código alfanumérico no predecible (<code>SDS-XXXXXX</code>) y envío inmediato de comprobante por correo con cola de reintento automático si SMTP falla.</td>
+      </tr>
+      <tr>
+        <td><strong>Operación de Sala</strong></td>
+        <td><code>ReceptionService</code></td>
+        <td><span class="badge">RF07</span></td>
+        <td>Grilla visual del estado de mesas, check-in presencial (<code>PRESENTE</code>), gestión de atraso con cuenta regresiva de 15 min, liberación automática por <code>NO_SHOW</code> y cierre de servicio (<code>COMPLETADO</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Administración y Reportes</strong></td>
+        <td><code>BlockService</code><br/><code>ReportService</code></td>
+        <td><span class="badge">RF08</span> <span class="badge">RF09</span></td>
+        <td>Bloqueo reversible de sectores/mesas con alerta preventiva de reservas en conflicto; reportería de ocupación promedio, concurrencia, índice de inasistencias y exportación a CSV (UTF-8 BOM) y PDF.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ============================ CAPÍTULO 05 ============================ -->
+  <h1><span class="num">05</span>Flujo de Información del Sistema</h1>
+  <p>
+    Cada operación sigue un flujo unidireccional y determinista que garantiza integridad transaccional, validación previa y
+    trazabilidad completa en la bitácora de auditoría:
+  </p>
+
+  <!-- FIGURA 3: FLUJO DE INFORMACIÓN -->
+  <div class="figure-box">
+    <svg viewBox="0 0 820 130" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Segoe UI, Arial, sans-serif">
+      <rect width="820" height="130" fill="#FFFFFF"/>
+      <g>
+        <rect x="10" y="22" width="115" height="72" rx="6" fill="#15607F"/>
+        <text x="67" y="47" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">1. Cliente SPA</text>
+        <text x="67" y="62" text-anchor="middle" fill="#D8EAF3" font-size="8">Formulario + JWT</text>
+        <text x="67" y="75" text-anchor="middle" fill="#D8EAF3" font-size="8">Validación previa</text>
+      </g>
+      <line x1="125" y1="58" x2="148" y2="58" stroke="#15607F" stroke-width="1.8"/>
+      <polygon points="152,58 144,53 144,63" fill="#15607F"/>
+
+      <g>
+        <rect x="152" y="22" width="132" height="72" rx="6" fill="#FFF9F2" stroke="#B26B00" stroke-width="1.4"/>
+        <text x="218" y="45" text-anchor="middle" fill="#B26B00" font-size="9.5" font-weight="700">2. Gateway OWASP</text>
+        <text x="218" y="60" text-anchor="middle" fill="#16242D" font-size="8">Rate Limit (429)</text>
+        <text x="218" y="73" text-anchor="middle" fill="#16242D" font-size="8">Firma JWT + RBAC (403)</text>
+      </g>
+      <line x1="284" y1="58" x2="307" y2="58" stroke="#B26B00" stroke-width="1.8"/>
+      <polygon points="311,58 303,53 303,63" fill="#B26B00"/>
+
+      <g>
+        <rect x="311" y="22" width="144" height="72" rx="6" fill="#F2FBF9" stroke="#0E8A7D" stroke-width="1.4"/>
+        <text x="383" y="45" text-anchor="middle" fill="#0E8A7D" font-size="9.5" font-weight="700">3. Servicios Dominio</text>
+        <text x="383" y="60" text-anchor="middle" fill="#16242D" font-size="8">Sanitización XSS + Reglas</text>
+        <text x="383" y="73" text-anchor="middle" fill="#16242D" font-size="8">Aforo · No-Solapamiento</text>
+      </g>
+      <line x1="455" y1="58" x2="478" y2="58" stroke="#0E8A7D" stroke-width="1.8"/>
+      <polygon points="482,58 474,53 474,63" fill="#0E8A7D"/>
+
+      <g>
+        <rect x="482" y="22" width="150" height="72" rx="6" fill="#F8F5FC" stroke="#6B4C9A" stroke-width="1.4"/>
+        <text x="557" y="45" text-anchor="middle" fill="#6B4C9A" font-size="9.5" font-weight="700">4. Persistencia Atómica</text>
+        <text x="557" y="60" text-anchor="middle" fill="#16242D" font-size="8">Índices + Disco (.db.json)</text>
+        <text x="557" y="73" text-anchor="middle" fill="#16242D" font-size="8">Registro en Auditoría</text>
+      </g>
+      <line x1="632" y1="58" x2="655" y2="58" stroke="#6B4C9A" stroke-width="1.8"/>
+      <polygon points="659,58 651,53 651,63" fill="#6B4C9A"/>
+
+      <g>
+        <rect x="659" y="22" width="150" height="72" rx="6" fill="#0E2430"/>
+        <text x="734" y="45" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">5. Respuesta + SMTP</text>
+        <text x="734" y="60" text-anchor="middle" fill="#D8EAF3" font-size="8">JSON 200/201 + Headers</text>
+        <text x="734" y="73" text-anchor="middle" fill="#0E8A7D" font-size="8" font-weight="700">Comprobante o Cola</text>
+      </g>
+      <text x="410" y="116" text-anchor="middle" fill="#5E7484" font-size="8.2">Si ocurre una violación de seguridad o regla de negocio, el flujo se detiene en el paso 2 o 3 devolviendo 400/401/403/409/429 sin filtrar detalles internos.</text>
+    </svg>
+    <div class="figure-caption"><strong>Figura 3.</strong> Flujo de información extremo a extremo desde el navegador hasta la persistencia y notificación.</div>
+  </div>
+
+  <ul>
+    <li><strong>Flujo de Reserva (RF03–RF05):</strong> El cliente consulta <code>GET /api/availability</code>; <code>AvailabilityEngine</code> cruza mesas activas, bloqueos de zona y el aforo horario del sector. Al confirmar (<code>POST /api/reservations</code>), <code>BookingService</code> revalida el cupo en una operación atómica, verifica no-solapamiento del cliente, genera el código <code>SDS-XXXXXX</code>, persiste en disco, registra auditoría y dispara <code>NotificationService</code>.</li>
+    <li><strong>Flujo de Check-in y No-Show (RF07):</strong> El recepcionista autenticado consulta <code>GET /api/reception/reservations-today</code> y transita la reserva mediante <code>PATCH /checkin</code>, <code>/delayed</code>, <code>/noshow</code> o <code>/complete</code>, actualizando sincronizadamente el estado de la reserva y la disponibilidad física de la mesa.</li>
+    <li><strong>Flujo de Administración y Bloqueos (RF02, RF08, RF09):</strong> El administrador autenticado gestiona mesas, aplica bloqueos preventivos (recibiendo <code>409 Conflict</code> si existen reservas vigentes en el rango) y genera métricas exportables a CSV/PDF.</li>
+  </ul>
+
+  <!-- ============================ CAPÍTULO 06 ============================ -->
+  <div class="page-break"></div>
+  <h1><span class="num">06</span>Consideraciones de Seguridad (OWASP y Normativa)</h1>
+  <p>
+    La seguridad fue diseñada por defecto (<em>Security by Design</em>) alineando cada mecanismo del prototipo con el estándar
+    <strong>OWASP Top 10 (2021)</strong>, la <strong>Ley N° 19.628</strong> sobre protección de la vida privada y la
+    <strong>Ley N° 21.459</strong> sobre delitos informáticos en Chile (acceso ilícito, ataque a la integridad de sistemas y datos).
+  </p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:20%;">Categoría OWASP</th>
+        <th style="width:36%;">Medida Implementada en el Prototipo</th>
+        <th style="width:24%;">Ubicación en Código</th>
+        <th style="width:20%;">Verificación</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>A01 · Broken Access Control</strong></td>
+        <td>Tokens JWT firmados con <code>HMAC-SHA256</code> y expiración (8 h); middleware RBAC estricto en <code>/api/admin/*</code> y <code>/api/reception/*</code> devolviendo <code>403 Forbidden</code> y auditando intentos no autorizados.</td>
+        <td><code>src/security/owasp.js</code><br/><code>src/server.js</code><br/><code>AuthService.authorizeRoute</code></td>
+        <td><span class="badge ok">Aprobado</span><br/>CP-RF01-07 + Test A01</td>
+      </tr>
+      <tr>
+        <td><strong>A02 · Cryptographic Failures</strong></td>
+        <td>Hashing unidireccional con salt aleatorio de 16 bytes y derivación <code>scrypt</code> (formato <code>$argon2id$v=19$</code>), comparación en tiempo constante (<code>timingSafeEqual</code>) y cabeceras <code>TLS 1.3</code> + <code>HSTS</code>.</td>
+        <td><code>src/domain/models.js</code><br/><code>hashPassword()</code><br/><code>verifyPassword()</code></td>
+        <td><span class="badge ok">Aprobado</span><br/>CP-RNF01-01</td>
+      </tr>
+      <tr>
+        <td><strong>A03 · Injection (XSS / Datos)</strong></td>
+        <td>Sanitización de entradas (eliminación de etiquetas <code>&lt;script&gt;</code>, HTML y handlers JS), escape HTML en renderizado del DOM y validación estricta de correo, fechas y rangos numéricos.</td>
+        <td><code>sanitizeString()</code><br/><code>isValidEmail()</code><br/><code>escapeHtml()</code></td>
+        <td><span class="badge ok">Aprobado</span><br/>Test OWASP A03</td>
+      </tr>
+      <tr>
+        <td><strong>A04 / A07 · Insecure Design &amp; Auth Failures</strong></td>
+        <td><code>RateLimiter</code> por ventana deslizante (20 req/min en autenticación, 150 req/min en API) con respuesta <code>429</code> y <code>Retry-After</code>; política fuerte de contraseña y tokens de recuperación de 1 uso (30 min).</td>
+        <td><code>RateLimiter</code> en <code>owasp.js</code><br/><code>AuthService</code></td>
+        <td><span class="badge ok">Aprobado</span><br/>CP-RF01-04/08 + Test A04</td>
+      </tr>
+      <tr>
+        <td><strong>A05 · Security Misconfiguration</strong></td>
+        <td>Cabeceras <code>CSP</code>, <code>X-Frame-Options: DENY</code>, <code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy</code>, límite de payload de 1 MB (<code>413</code>) y manejo de errores sin exposición de <em>stack traces</em>.</td>
+        <td><code>SECURITY_HEADERS</code><br/><code>parseBody()</code><br/><code>src/server.js</code></td>
+        <td><span class="badge ok">Aprobado</span><br/>Test OWASP A05</td>
+      </tr>
+      <tr>
+        <td><strong>A09 · Security Logging &amp; Monitoring</strong></td>
+        <td>Bitácora inmutable (<code>historial_auditoria</code>) que persiste intentos fallidos de login, accesos denegados <code>403</code>, bloqueos <code>429</code> y operaciones críticas, visible desde el Dashboard Admin.</td>
+        <td><code>database.js</code><br/><code>GET /api/admin/audit</code></td>
+        <td><span class="badge ok">Aprobado</span><br/>CP-RF01-07 + Test A01</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ============================ CAPÍTULO 07 ============================ -->
+  <h1><span class="num">07</span>Decisiones Arquitectónicas y Validación del Prototipo</h1>
+
+  <div class="callout">
+    <strong class="eyebrow">Decisiones Técnicas Clave (ADRs)</strong>
+    <strong>ADR-01 (Arquitectura en Capas Desacopladas):</strong> Separar Presentación, Gateway de Seguridad, Servicios de Dominio y Persistencia permite probar la lógica de negocio sin acoplarla a HTTP y evolucionar la base de datos a PostgreSQL/Prisma sin reescribir las reglas de negocio.<br/>
+    <strong>ADR-02 (Persistencia Atómica + Índices en Memoria):</strong> Escribir a un archivo temporal y renombrarlo atómicamente (<code>.tmp → .db.json</code>) evita corrupción de datos ante cortes abruptos, mientras los índices <code>Map</code> por fecha y código aseguran latencias de &lt; 5 ms incluso sobre 200.000 reservas históricas.<br/>
+    <strong>ADR-03 (Degradación Elegante de SMTP):</strong> Si el servidor de correo externo cae, la reserva se confirma igualmente y el comprobante pasa a una cola de reintentos automáticos, garantizando la continuidad operativa del restaurante.
+  </div>
+
+  <h2>7.1 Resumen de Verificación Automatizada</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Suite de Pruebas</th>
+        <th>Casos Ejecutados</th>
+        <th>Aprobados</th>
+        <th>Fallidos</th>
+        <th>Resultado y Evidencia</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Casos Funcionales ERS (RF01–RF09)</strong></td>
+        <td>49</td>
+        <td>49</td>
+        <td>0</td>
+        <td><span class="badge ok">100 % Aprobado</span> — Cubre los 29 casos de prioridad Alta (Criterio de salida: SÍ).</td>
+      </tr>
+      <tr>
+        <td><strong>Casos No Funcionales ERS (RNF01–RNF08)</strong></td>
+        <td>8</td>
+        <td>8</td>
+        <td>0</td>
+        <td><span class="badge ok">100 % Aprobado</span> — Incluye carga 200.000 registros y estrés de 150 concurrentes.</td>
+      </tr>
+      <tr>
+        <td><strong>Seguridad OWASP y Persistencia en Disco</strong></td>
+        <td>5</td>
+        <td>5</td>
+        <td>0</td>
+        <td><span class="badge ok">100 % Aprobado</span> — Reinicio de BD, JWT manipulado, XSS, Rate Limit y RBAC 403.</td>
+      </tr>
+      <tr>
+        <td><strong>TOTAL GENERAL DEL PROTOTIPO</strong></td>
+        <td><strong>62</strong></td>
+        <td><strong>62</strong></td>
+        <td><strong>0</strong></td>
+        <td><strong>Cobertura de código &gt; 94 % en dominio, servicios y persistencia.</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+</html>

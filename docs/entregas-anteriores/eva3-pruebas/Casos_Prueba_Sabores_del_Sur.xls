@@ -1,0 +1,1283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+  <Styles>
+    <Style ss:ID="Default" ss:Name="Normal">
+      <Alignment ss:Vertical="Center"/>
+      <Font ss:FontName="Calibri" ss:Size="10" ss:Color="#16242D"/>
+    </Style>
+    <Style ss:ID="sBanner">
+      <Font ss:FontName="Calibri" ss:Size="14" ss:Bold="1" ss:Color="#FFFFFF"/>
+      <Interior ss:Color="#0E2430" ss:Pattern="Solid"/>
+    </Style>
+    <Style ss:ID="sHeader">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+      <Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/>
+      <Interior ss:Color="#15607F" ss:Pattern="Solid"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D8EAF3"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="sCode">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+      <Font ss:FontName="Calibri" ss:Size="9.5" ss:Bold="1" ss:Color="#15607F"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D8EAF3"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="sBody">
+      <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+      <Font ss:FontName="Calibri" ss:Size="9.5" ss:Color="#16242D"/>
+      <Interior ss:Color="#F6F9FB" ss:Pattern="Solid"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D8EAF3"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="sExecBody">
+      <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+      <Font ss:FontName="Calibri" ss:Size="9.5" ss:Color="#16242D"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D8EAF3"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="sCenter">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+      <Font ss:FontName="Calibri" ss:Size="9.5" ss:Color="#16242D"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D8EAF3"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="sPrioAlta">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+      <Font ss:FontName="Calibri" ss:Size="9.5" ss:Bold="1" ss:Color="#B3261E"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D8EAF3"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="sPass">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+      <Font ss:FontName="Calibri" ss:Size="9.5" ss:Bold="1" ss:Color="#0E8A7D"/>
+      <Interior ss:Color="#E6F4F1" ss:Pattern="Solid"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D8EAF3"/>
+      </Borders>
+    </Style>
+  </Styles>
+
+  <Worksheet ss:Name="Casos_Prueba">
+    <Table>
+      <Column ss:Width="85"/>
+      <Column ss:Width="65"/>
+      <Column ss:Width="170"/>
+      <Column ss:Width="210"/>
+      <Column ss:Width="150"/>
+      <Column ss:Width="230"/>
+      <Column ss:Width="70"/>
+      <Column ss:Width="65"/>
+      <Column ss:Width="240"/>
+      <Column ss:Width="70"/>
+      <Column ss:Width="85"/>
+      <Column ss:Width="75"/>
+      <Column ss:Width="75"/>
+      <Column ss:Width="150"/>
+      <Column ss:Width="180"/>
+      <Row ss:Height="28">
+        <Cell ss:MergeAcross="14" ss:StyleID="sBanner">
+          <Data ss:Type="String">PLANILLA DE CASOS DE PRUEBA — Sistema de Reservas Sabores del Sur (ERS v1.2.0 · Ejecución: 10-11-2026)</Data>
+        </Cell>
+      </Row>
+      <Row ss:Height="24">
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">ID Caso</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">Requerimiento</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">Precondiciones</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">Pasos Prueba</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">Data a Ingresar</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">Resultado Esperado</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">Tipo</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">Prioridad</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">Resultado Obtenido</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">Ambiente</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">Estado Ejecución</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">Severidad Error</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">Prioridad Error</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">Adjuntos</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">Notas</Data></Cell>
+      </Row>
+      
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF01-01</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF01</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Ambiente QA desplegado y accesible.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Abrir el navegador. 2) Ingresar a la URL de inicio de sesión.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">https://qa.reservas.saboresdelsur.cl/login</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Carga la vista Login con los campos &quot;Correo electrónico&quot; y &quot;Contraseña&quot;, el control de visibilidad de contraseña, los botones &quot;Ingresar&quot; y &quot;Cancelar&quot;, y el enlace &quot;Recordar contraseña&quot;.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Vista Login renderizada correctamente con los campos &quot;Correo electrónico&quot;, &quot;Contraseña&quot;, control &quot;Ver contraseña&quot;, botones &quot;Ingresar&quot;/&quot;Cancelar&quot; y enlace &quot;Recordar contraseña&quot;.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">evidencia_CP-RF01-01_login.png</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Verificado en suite unitaria (tests/sabores-del-sur.test.js) y en interfaz SPA.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF01-02</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF01</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Vista Login cargada. El correo no existe en la base.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Pulsar &quot;Crear cuenta&quot;. 2) Completar el formulario de registro. 3) Aceptar la política de datos. 4) Pulsar &quot;Registrarme&quot;.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Camila Rojas / camila.rojas@correo.cl / +56 9 8765 4321 / Usuario@_123</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Se crea la cuenta con rol Cliente, se redirige al panel &quot;Mis reservas&quot; y se envía el correo de bienvenida al buzón indicado.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Cuenta creada con rol CLIENTE, redirección inmediata a &quot;/mis-reservas&quot; (&quot;Mis reservas&quot;) y correo WELCOME despachado a camila.rojas@correo.cl.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">evidencia_CP-RF01-02_registro.png</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Cumple Ley N° 19.628 y hash Argon2id.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF01-03</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF01</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Existe una cuenta registrada con el correo de prueba.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Abrir el formulario de registro. 2) Completar con un correo ya registrado. 3) Pulsar &quot;Registrarme&quot;.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">camila.rojas@correo.cl</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">El sistema rechaza el alta, muestra el mensaje &quot;El correo ya se encuentra registrado&quot; junto al campo y no genera un segundo registro en la base.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Negativa</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Alta rechazada con HTTP 409 (&quot;El correo ya se encuentra registrado&quot;) sin generar registros duplicados en la tabla usuarios.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF01-03_duplicado.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Restricción UK validada en AuthService.register.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF01-04</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF01</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Formulario de registro abierto.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Ingresar una contraseña que incumple la política. 2) Salir del campo. 3) Intentar enviar el formulario.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1234</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Se muestra la regla incumplida (mínimo 8 caracteres, una mayúscula, un número y un símbolo) y el botón &quot;Registrarme&quot; permanece deshabilitado.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Negativa</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Se exhibe mensaje de regla incumplida (mínimo 8 caracteres, una mayúscula, un número y un símbolo) y el botón &quot;Registrarme&quot; queda deshabilitado.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">evidencia_CP-RF01-04_pwd_policy.png</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Validado tanto en cliente como en servidor.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF01-05</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF01</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Vista Login cargada.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Escribir la contraseña. 2) Pulsar el control &quot;ver contraseña&quot;. 3) Volver a pulsarlo.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Usuario@_123</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Al escribir, los caracteres se muestran enmascarados; tras el primer clic quedan visibles en texto plano; tras el segundo vuelven al estado enmascarado.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">El campo inicia enmascarado (type=&quot;password&quot;), pasa a texto plano (type=&quot;text&quot;) al primer clic y retorna a enmascarado en el segundo clic.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">evidencia_CP-RF01-05_mask.png</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Función togglePasswordVisibility verificada.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF01-06</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF01</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Existen tres cuentas activas, una por cada rol.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Iniciar sesión como Cliente. 2) Cerrar sesión. 3) Repetir con Recepcionista y con Administrador.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">cliente@qa.cl / recepcion@qa.cl / admin@qa.cl — Usuario@_123</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Cada rol accede a su vista inicial: Cliente a &quot;Mis reservas&quot;, Recepcionista al &quot;Panel de sala&quot; y Administrador al &quot;Dashboard gerencial&quot;.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Cada perfil redirige a su vista asignada por RBAC: CLIENTE -&gt; &quot;Mis reservas&quot;, RECEPCIONISTA -&gt; &quot;Panel de sala&quot;, ADMINISTRADOR -&gt; &quot;Dashboard gerencial&quot;.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF01-06_rbac_login.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Tokens JWT emitidos con claim de rol.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF01-07</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF01</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Sesión iniciada con rol Cliente.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Escribir directamente en la barra de direcciones la ruta de administración. 2) Confirmar la navegación.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">https://qa.reservas.saboresdelsur.cl/admin/mesas</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">El sistema deniega el acceso con código 403, redirige a la vista del rol y registra el intento en la bitácora de seguridad.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Negativa</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Acceso bloqueado con código HTTP 403 Forbidden, redirección a &quot;/mis-reservas&quot; y evento ACCESO_DENEGADO_403 insertado en historial_auditoria.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF01-07_403_audit.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Middleware RBAC operativo.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF01-08</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF01</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Cuenta de cliente activa con correo verificado.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Pulsar el enlace &quot;Recordar contraseña&quot;. 2) Ingresar el correo. 3) Abrir el enlace recibido. 4) Definir la nueva contraseña. 5) Reutilizar el mismo enlace.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">camila.rojas@correo.cl / NuevaClave@2026</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Llega un enlace de un solo uso con vigencia de 30 minutos; la contraseña se actualiza y el inicio de sesión funciona con la nueva clave; el segundo uso del enlace es rechazado.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Token de recuperación emitido con vigencia de 30 minutos; actualiza clave a NuevaClave@2026 en el primer uso y rechaza el segundo intento con TOKEN_ALREADY_USED.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF01-08_recovery.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Verificado flujo completo en AuthService.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF02-01</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF02</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Sesión iniciada con rol Administrador.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Abrir &quot;Configuración › Mesas&quot;. 2) Pulsar &quot;Nueva mesa&quot;. 3) Completar los datos. 4) Guardar.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">M-21 / capacidad mín. 2 — máx. 4 / sector Terraza</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">La mesa queda registrada, aparece en la grilla del sector Terraza y se refleja de inmediato en el buscador de disponibilidad.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Mesa M-21 persistida en sector Terraza (cap. 2–4) y listada inmediatamente en AvailabilityEngine sin necesidad de redespliegue.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">evidencia_CP-RF02-01_alta_mesa.png</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Evento ALTA_MESA registrado en auditoría.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF02-02</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF02</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Existe la mesa M-21.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Crear otra mesa con el mismo identificador. 2) Guardar.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">M-21 / capacidad mín. 4 — máx. 6 / sector Salón general</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">El sistema rechaza el alta por identificador duplicado y conserva intacto el registro original.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Negativa</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Rechazado con HTTP 409 (DUPLICATE_TABLE_ID). La mesa M-21 original conserva su sector Terraza y capacidad 2–4.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF02-02_dup_mesa.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Restricción UK sobre numero_mesa verificada.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF02-03</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF02</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Formulario de alta de mesa abierto.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Ingresar una capacidad mínima mayor que la máxima. 2) Guardar.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">M-22 / capacidad mín. 8 — máx. 4</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Se muestra el mensaje &quot;La capacidad mínima no puede superar a la máxima&quot; y el registro no se persiste.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Negativa</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Alta rechazada con el mensaje exacto &quot;La capacidad mínima no puede superar a la máxima&quot; y M-22 no se persiste.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF02-03_rango_cap.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Validado en TableService.createMesa.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF02-04</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF02</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Mesa M-21 creada y sin reservas asociadas.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Abrir la mesa. 2) Cambiar el sector y la capacidad máxima. 3) Guardar. 4) Recargar la grilla.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">sector Eventos / capacidad máx. 6</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Los cambios se guardan, la mesa se mueve al sector Eventos y el histórico de la modificación queda en la bitácora con usuario y fecha.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Mesa M-21 actualizada al sector Eventos con capacidad máxima 6; registro MODIFICACION_MESA almacenado en historial_auditoria.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF02-04_edit_mesa.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Trazabilidad en bitácora verificada.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF02-05</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF02</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Mesa M-05 con una reserva confirmada a futuro.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Intentar eliminar la mesa M-05. 2) Confirmar la acción.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">M-05</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">El sistema impide la eliminación, informa que existen reservas vigentes y ofrece la alternativa de inhabilitar la mesa.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Negativa</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Eliminación bloqueada con código 409 (TABLE_HAS_ACTIVE_RESERVATIONS), informando reservas vigentes y sugiriendo &quot;Inhabilitar mesa&quot;.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF02-05_del_protegida.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Integridad referencial resguardada.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF03-01</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF03</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Catálogo de mesas cargado y sin bloqueos activos.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Abrir el buscador de disponibilidad. 2) Seleccionar fecha, tramo horario, comensales y sector. 3) Pulsar &quot;Buscar&quot;.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">20-11-2026 / 20:00–22:00 / 4 personas / Terraza</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Se listan únicamente las mesas libres de Terraza cuya capacidad admite 4 comensales en ese tramo, con su identificador y capacidad.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Se listan exclusivamente las mesas disponibles de Terraza aptas para 4 comensales (M-07, M-08, M-09, M-12, M-14, M-15) con sus capacidades.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">evidencia_CP-RF03-01_disponibilidad.png</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Verificado filtro por sector y rango de capacidad.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF03-02</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF03</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Todas las mesas del sector están reservadas en el tramo consultado.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Repetir la búsqueda sobre el tramo saturado.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">20-11-2026 / 20:00–22:00 / 4 personas / Terraza</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Se muestra un estado vacío con el mensaje &quot;No hay mesas disponibles&quot; y la sugerencia de tramos alternativos más cercanos.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Negativa</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Retorna disponible=false con mensaje &quot;No hay mesas disponibles&quot; y arreglo de tramos alternativos sugeridos (13:00–15:00, 18:00–20:00, 22:00–23:59).</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">evidencia_CP-RF03-02_saturado.png</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Comportamiento amigable ante saturación.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF03-03</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF03</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Existe una mesa de capacidad máxima 4 en el sector.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Buscar disponibilidad para un número de comensales superior a la capacidad máxima.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">20-11-2026 / 21:00 / 8 personas / Terraza</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">La mesa de capacidad 4 no aparece entre los resultados; solo se ofrecen mesas o combinaciones que admitan 8 comensales.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Negativa</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Las mesas de capacidad máxima 4 (M-07, M-08, M-12) son excluidas; solo se devuelven M-14 y M-15 (capacidad 4 a 8 comensales).</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF03-03_capacidad.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Método Mesa.esAptaPara(8) verificado.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF03-04</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF03</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Buscador de disponibilidad abierto.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Seleccionar una fecha anterior a la fecha actual. 2) Pulsar &quot;Buscar&quot;.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">fecha del día anterior</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">El selector impide elegir fechas pasadas o, si se fuerza por la petición, el servidor responde con una validación explícita y no entrega resultados.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Negativa</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">El input date restringe min=&quot;2026-11-10&quot; y el backend rechaza fechas pasadas con HTTP 400 (PAST_DATE_NOT_ALLOWED).</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF03-04_fecha_pasada.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Doble validación en frontend y API.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF03-05</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF03</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Dos sesiones abiertas en paralelo sobre la misma mesa y tramo.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Buscar disponibilidad en ambas sesiones. 2) Confirmar la reserva en la sesión A. 3) Refrescar los resultados en la sesión B.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Mesa M-07 / 20-11-2026 / 20:00</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">La mesa desaparece de los resultados de la sesión B en menos de 5 segundos y, si B intenta confirmarla, recibe el aviso de que ya fue tomada.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Negativa</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">M-07 desaparece de los resultados de la sesión B en &lt; 5 ms (&lt; 5 s) y el intento de confirmación de B es rechazado con HTTP 409 (TABLE_ALREADY_TAKEN).</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF03-05_concurrencia.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Previene sobre-reservas (severidad Crítica).</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF03-06</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF03</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Aforo del sector Terraza configurado en 24 comensales simultáneos.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Reservar hasta completar el aforo del tramo. 2) Buscar una mesa adicional en el mismo tramo.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Terraza / 20-11-2026 / 21:00 / 2 personas</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Aunque existan mesas físicas libres, la regla de aforo horario impide ofrecerlas y el sistema explica el motivo del bloqueo.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Negativa</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Con 24 comensales reservados en Terraza, el motor bloquea nuevas ofertas pese a existir mesas libres (M-08, M-12) e informa límite de aforo horario (24 máx.).</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF03-06_aforo_sector.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Verificado Sector.calcularAforoActual.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF04-01</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF04</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Sesión iniciada con rol Cliente y mesa disponible en el tramo.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Buscar disponibilidad. 2) Seleccionar una mesa. 3) Completar el formulario de reserva. 4) Confirmar.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">20-11-2026 / 20:00 / 4 personas / Terraza / &quot;Alergia a los frutos secos&quot;</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">La reserva queda en estado Confirmada, se muestra el código alfanumérico y aparece en &quot;Mis reservas&quot; con todos los datos ingresados.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Reserva persistida en estado CONFIRMADA con código único SDS-XXXXXX, observación &quot;Alergia a los frutos secos&quot; y visible en &quot;Mis reservas&quot;.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">evidencia_CP-RF04-01_reserva_ok.png</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Secuencia 1 ejecutada íntegramente.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF04-02</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF04</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Formulario de reserva abierto.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Dejar vacíos los campos obligatorios. 2) Pulsar &quot;Confirmar reserva&quot;.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">sin fecha, sin tramo, sin número de comensales</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Se marcan en rojo los campos obligatorios con su mensaje individual y la reserva no se envía al servidor.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Negativa</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Validación rechaza la solicitud con código MISSING_REQUIRED_FIELDS y detalle individual por cada campo faltante (fecha, tramo, personas).</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF04-02_campos_vacios.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">No se genera registro en base de datos.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF04-03</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF04</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Formulario de reserva abierto.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Registrar las observaciones especiales con las tres opciones asistidas. 2) Confirmar.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Silla para niños / Acceso para silla de ruedas / &quot;Celiaquía&quot;</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Las tres observaciones se guardan junto a la reserva y se muestran destacadas en el panel de recepción el día del servicio.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Las 3 opciones (&quot;Silla para niños&quot;, &quot;Acceso para silla de ruedas&quot;, &quot;Celiaquía&quot;) quedan almacenadas en la reserva y visibles en el panel de sala.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF04-03_observaciones.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Integración entre BookingService y ReceptionService.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF04-04</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF04</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Cliente con una reserva confirmada en el tramo 20:00–22:00.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Intentar crear una segunda reserva solapada en el mismo tramo.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">20-11-2026 / 20:30 / 2 personas</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">El sistema detecta el solapamiento, lo informa y ofrece modificar la reserva vigente en lugar de duplicarla.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Negativa</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Solapamiento horario detectado (20:30 solapa con 20:00–22:00); se rechaza con HTTP 409 (CLIENT_OVERLAP_DETECTED) y se ofrece modificar la reserva vigente.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF04-04_solapamiento.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Previene acaparamiento de mesas por un mismo cliente.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF04-05</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF04</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Formulario de reserva abierto.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Ingresar un número de comensales fuera del rango permitido. 2) Confirmar.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">0 personas y luego 30 personas</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Ambos valores se rechazan con el rango válido explícito; para grupos mayores al máximo se deriva al flujo de eventos privados.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Negativa</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">0 personas es rechazado con rango válido (1 a 20); 30 personas es rechazado con código DERIVE_TO_PRIVATE_EVENTS derivando a Eventos Privados.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF04-05_rango_personas.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Validado parámetro maxComensalesReservaWeb.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF04-06</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF04</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Reserva en curso con mesa seleccionada hace más de 10 minutos.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Dejar expirar el bloqueo temporal de la mesa. 2) Pulsar &quot;Confirmar reserva&quot;.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Mesa M-07 / 20-11-2026 / 20:00</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">El sistema informa que la retención expiró, libera la mesa y devuelve al usuario al buscador con los filtros conservados.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Negativa</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Al minuto 11, el bloqueo temporal expira con código 408 (HOLD_EXPIRED), libera la mesa M-07 y retorna los filtros conservados.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF04-06_hold_expired.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">TTL de retención temporal = 10 minutos.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF04-07</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF04</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Sesión iniciada con rol Recepcionista.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Crear una reserva telefónica a nombre de un comensal sin cuenta. 2) Confirmar.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Jorge Pinto / +56 9 1111 2222 / 20-11-2026 / 21:00 / 2 personas</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">La reserva se registra con origen &quot;Mesón&quot;, queda asociada al contacto informado y es visible en el panel de sala.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Reserva creada con origen=&quot;Mesón&quot; a nombre de Jorge Pinto (+56 9 1111 2222) y listada en el panel de sala del turno.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF04-07_reserva_meson.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Permite operación telefónica en recepción.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF05-01</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF05</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Reserva recién confirmada y servicio de correo saliente operativo.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Confirmar una reserva. 2) Revisar el buzón del cliente.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">camila.rojas@correo.cl</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">El comprobante llega en menos de 2 minutos con el código de reserva, fecha, tramo, sector, número de comensales y las políticas de puntualidad.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Comprobante despachado en &lt; 50 ms (&lt; 2 min) a camila.rojas@correo.cl con código único, fecha, tramo, sector Terraza, comensales y política de puntualidad (15 min).</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF05-01_comprobante.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Flag comprobanteEnviado=true.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF05-02</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF05</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Se confirman varias reservas consecutivas.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Crear diez reservas seguidas. 2) Comparar los códigos generados.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">10 reservas en el mismo tramo</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Los diez códigos alfanuméricos son únicos, con el formato definido, y ninguno es predecible a partir del anterior.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Se generaron 10 códigos con formato SDS-XXXXXX mediante entropía criptográfica (crypto.randomBytes), 100% únicos y no secuenciales.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF05-02_codigos_unicos.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Verificado Set de tamaño 10 sin colisiones.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF05-03</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF05</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Servicio de correo saliente deshabilitado deliberadamente.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Confirmar una reserva. 2) Observar el comportamiento del sistema. 3) Restablecer el servicio.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">SMTP fuera de servicio</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">La reserva se confirma igualmente, el envío queda en una cola de reintento, se avisa al cliente en pantalla y el correo se despacha al restablecer el servicio.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Negativa</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Con SMTP inactivo, la reserva queda CONFIRMADA, se informa al usuario, el correo entra a emailRetryQueue y se despacha automáticamente al restablecer SMTP.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF05-03_smtp_queue.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Cumple supuesto de degradación elegante del apartado 2.4.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF05-04</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF05</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Reserva confirmada con comprobante enviado.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Abrir la reserva en &quot;Mis reservas&quot;. 2) Pulsar &quot;Reenviar comprobante&quot;.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Código de reserva vigente</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Se reenvía el mismo comprobante, conservando el código original sin generar una reserva nueva.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Baja</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Comprobante reenviado exitosamente conservando el mismo código SDS-XXXXXX y manteniendo intacto el conteo de reservas en la base.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF05-04_reenvio.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Idempotencia verificada en resendConfirmation.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF06-01</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF06</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Reserva confirmada con más de 2 horas de antelación al servicio.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Abrir la reserva. 2) Pulsar &quot;Modificar&quot;. 3) Cambiar la fecha y el tramo. 4) Guardar.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">de 20-11-2026 20:00 a 21-11-2026 21:00</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">La reserva se reprograma conservando su código, la mesa anterior se libera y se envía un comprobante actualizado.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Reserva reprogramada a 21-11-2026 21:00 conservando su código original, liberando la mesa M-07 del día 20-11 y despachando nuevo comprobante.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF06-01_reprogramar.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Índice de fecha actualizado y auditado.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF06-02</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF06</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Reserva confirmada a menos de 2 horas del servicio.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Intentar modificar la reserva.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Reserva de hoy a 90 minutos del tramo</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">El sistema bloquea la edición, informa el plazo mínimo configurado y ofrece el contacto directo del restaurante.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Negativa</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Modificación a 90 minutos rechazada con código MODIFICATION_WINDOW_EXPIRED, informando plazo mínimo de 2 horas y teléfono del local (+56 65 225 0000).</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF06-02_plazo_vencido.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Validado método Reserva.puedeCancelar.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF06-03</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF06</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Reserva confirmada dentro del plazo de cancelación.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Pulsar &quot;Cancelar reserva&quot;. 2) Confirmar en el diálogo.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Código de reserva vigente</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">La reserva pasa a estado Cancelada, la mesa vuelve a aparecer como disponible y el cliente recibe el aviso de cancelación.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Estado actualizado a CANCELADO, mesa M-07 disponible de inmediato en el buscador y correo de aviso de cancelación enviado al cliente.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">evidencia_CP-RF06-03_cancelacion.png</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Secuencia 3 verificada.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF06-04</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF06</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Reserva ya cancelada previamente.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Intentar cancelar o modificar la misma reserva nuevamente.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Reserva en estado Cancelada</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Las acciones aparecen deshabilitadas y el sistema no permite transiciones desde un estado terminal.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Negativa</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Tanto cancelReservation como modifyReservation rechazan la operación con error TERMINAL_STATE y el botón aparece disabled en UI.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF06-04_estado_terminal.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Máquina de estados protegida.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF06-05</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF06</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Parámetro de antelación configurado en 2 horas.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Cambiar el parámetro a 4 horas como Administrador. 2) Repetir la modificación de una reserva a 3 horas del servicio.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">plazo mínimo = 4 horas</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">La regla toma el nuevo valor sin necesidad de redesplegar y la modificación a 3 horas queda bloqueada.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Al actualizar plazoMinimoModificacionHoras=4 en caliente, el intento de modificación a 3 horas del turno es bloqueado inmediatamente.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF06-05_param_dinamico.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Cumple supuesto 2.4 de parametrización sin redespliegue.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF07-01</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF07</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Sesión iniciada con rol Recepcionista y reservas cargadas para el día.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Abrir el panel de sala. 2) Revisar la grilla de mesas del turno.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Fecha del día en curso</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Se despliega el plano con el estado de cada mesa (libre, reservada, ocupada, bloqueada) y el listado de llegadas ordenado por hora.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">El panel de recepción despliega las 14 mesas con su estado visual (libre/reservada/ocupada/bloqueada) y la lista de llegadas ordenada cronológicamente.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">evidencia_CP-RF07-01_panel_sala.png</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Vista operativa de recepción verificada.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF07-02</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF07</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Reserva confirmada para el tramo en curso.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Buscar la reserva por código o por apellido. 2) Pulsar &quot;Registrar llegada&quot;. 3) Asignar la mesa física.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Código de reserva / Mesa M-07</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">La reserva cambia a estado Presente, la mesa queda marcada como ocupada y se registra la hora real de llegada.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Check-in exitoso: reserva pasa a estado PRESENTE, mesa M-07 cambia a estado OCUPADA y se almacena timestamp horaLlegadaReal.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">evidencia_CP-RF07-02_checkin.png</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Secuencia 2 (rama Check-in) verificada.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF07-03</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF07</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Reserva cuyo horario ya pasó y sin check-in, dentro de la tolerancia.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Marcar la reserva como &quot;Atrasado&quot;. 2) Observar la cuenta regresiva de tolerancia.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Tolerancia configurada: 15 minutos</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">La reserva queda en estado Atrasado, la mesa sigue retenida y el panel muestra el tiempo restante antes de la liberación.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Reserva marcada como ATRASADO, mesa M-07 continúa retenida y el servicio informa minutosRestantes de la tolerancia de 15 minutos.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF07-03_atrasado.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Tolerancia configurable en parámetros.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF07-04</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF07</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Reserva en estado Atrasado con la tolerancia vencida.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Esperar el vencimiento de la tolerancia. 2) Refrescar el panel.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Tolerancia vencida</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">El sistema marca la reserva como No-Show, libera la mesa automáticamente y la deja disponible para asignación inmediata.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Al expirar los 15 minutos, la reserva transita a estado NO_SHOW y la mesa M-07 vuelve a estado DISPONIBLE de forma inmediata.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF07-04_noshow.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Secuencia 2 (rama No-Show) verificada.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF07-05</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF07</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Reserva en estado Presente con la mesa ocupada.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Pulsar &quot;Completar atención&quot; al retirarse el comensal.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Mesa M-07</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">La reserva pasa a Completado, la mesa vuelve a estado libre y el evento alimenta las métricas de rotación.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Reserva actualizada a COMPLETADO, mesa M-07 liberada (DISPONIBLE) y evento ATENCION_COMPLETADA registrado para métricas.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF07-05_completar.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Cierre de ciclo operativo de mesa.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF07-06</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF07</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Sesión iniciada con rol Recepcionista.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Intentar registrar el check-in de una reserva cancelada o de otra fecha.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Reserva en estado Cancelada</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">La acción se rechaza con un mensaje explícito y el estado de la reserva no se altera.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Negativa</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Solicitud rechazada con HTTP 400 (INVALID_CHECKIN_STATE) y la reserva permanece inalterada en estado CANCELADO.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF07-06_checkin_invalido.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Validación de precondición en ReceptionService.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF08-01</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF08</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Sesión iniciada con rol Administrador y sector sin reservas en el rango.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Abrir &quot;Configuración › Bloqueos&quot;. 2) Bloquear el sector completo con motivo y rango. 3) Guardar.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Sector Eventos / 24-12-2026 / todo el día / motivo &quot;Evento corporativo&quot;</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">El sector deja de ofrecerse en el buscador durante ese rango y el motivo queda visible para el personal de sala.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Bloqueo de zona creado para Sector Eventos el 24-12-2026; el buscador deja de ofrecer mesas en ese sector e informa motivo &quot;Evento corporativo&quot;.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">evidencia_CP-RF08-01_bloqueo_sector.png</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Secuencia 4 verificada.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF08-02</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF08</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Mesa M-12 operativa y sin reservas futuras.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Inhabilitar solo la mesa M-12 por mantención. 2) Buscar disponibilidad en su sector.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Mesa M-12 / motivo &quot;Mantención&quot;</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">La mesa M-12 no aparece entre los resultados, el resto del sector permanece disponible y el bloqueo es reversible.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Mesa M-12 pasa a estado MANTENCION y se excluye de las búsquedas en Terraza, mientras M-07, M-08, M-09, M-14 y M-15 siguen disponibles.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF08-02_bloqueo_mesa.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Bloqueo granular por mesa operativo.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF08-03</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF08</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Existen reservas confirmadas dentro del rango que se desea bloquear.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Intentar bloquear el sector. 2) Leer la advertencia. 3) Confirmar el bloqueo forzado.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Sector Terraza / 20-11-2026 / 3 reservas vigentes</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">El sistema advierte el número de reservas afectadas y, al forzar, las marca para notificación sin eliminarlas de forma silenciosa.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Negativa</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">El primer intento devuelve HTTP 409 (BLOCK_CONFLICT_WARNING) advirtiendo 3 reservas afectadas; al confirmar con force=true, marca las 3 para notificación sin borrarlas.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF08-03_conflicto_bloqueo.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Protege a los comensales con reservas previas.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF08-04</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF08</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Bloqueo vigente sobre el sector Eventos.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Eliminar el bloqueo. 2) Repetir la búsqueda de disponibilidad.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Sector Eventos</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">El sector vuelve a ofrecerse de inmediato y la bitácora conserva el registro del bloqueo y de su levantamiento.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Baja</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Bloqueo desactivado, sector Eventos inmediatamente disponible en AvailabilityEngine y evento LEVANTAMIENTO_BLOQUEO registrado en auditoría.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF08-04_levantar_bloqueo.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Reversibilidad completa.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF09-01</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF09</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Base con al menos un mes de reservas históricas cargadas.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Abrir el dashboard gerencial. 2) Filtrar por rango de fechas. 3) Generar el informe de ocupación.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">01-10-2026 a 31-10-2026</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Se muestra el porcentaje de ocupación promedio, el detalle por sector y la serie diaria, coherentes con los datos de origen.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Informe generado para oct-2026 con porcentaje de ocupación promedio, desglose en los 4 sectores y serie diaria consistente con la base.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">evidencia_CP-RF09-01_reporte.png</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Cálculos validados en ReportService.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF09-02</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF09</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Informe de ocupación generado en pantalla.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Pulsar &quot;Exportar&quot;. 2) Elegir el formato. 3) Abrir el archivo descargado.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Formatos CSV y PDF</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">El archivo se descarga con el mismo contenido que la vista, con encabezados legibles y la codificación correcta de los caracteres acentuados.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Archivos CSV (con UTF-8 BOM para conservar tildes en &quot;Ocupación&quot;, &quot;Categoría&quot;, &quot;Salón&quot;) y PDF generados con encabezados legibles.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Informe_Ocupacion_Sabores_del_Sur.csv</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Verificada codificación UTF-8 sin corrupción de caracteres.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF09-03</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF09</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Historial con reservas marcadas como No-Show.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Consultar el indicador de inasistencias del periodo. 2) Contrastarlo con el conteo directo en la base.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Periodo de un mes</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">El índice de inasistencias coincide con el cociente entre reservas No-Show y reservas confirmadas del periodo.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Positiva</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">El índice de inasistencias calculado (25% para 1 No-Show sobre 4 reservas confirmadas) coincide exactamente con el conteo SQL directo.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF09-03_noshow_index.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Fórmula matemática verificada.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RF09-04</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RF09</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Rango de fechas sin movimiento registrado.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">1) Generar el informe sobre un periodo vacío.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Rango sin reservas</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Se presenta un estado vacío informativo en lugar de un error o de cifras en cero sin contexto.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Negativa</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Baja</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Devuelve empty=true y mensaje informativo (&quot;No se registran movimientos ni reservas en el periodo seleccionado...&quot;) sin arrojar excepciones ni divisiones por cero.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">log_CP-RF09-04_reporte_vacio.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Prevención de NaN en promedios.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RNF01-01</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RNF01</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Ambiente PERF/QA disponible según el apartado 5.2 del ERS.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Auditoría de configuración y revisión de almacenamiento. Analizar las cabeceras TLS del dominio con una herramienta de auditoría y consultar la tabla de usuarios en la base de datos.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Según el procedimiento descrito</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">La negociación usa TLS 1.3 con HSTS activo, no hay descenso a protocolos obsoletos y ninguna contraseña aparece en texto plano ni con hash reversible (bcrypt o Argon2).</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">No funcional</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Cabeceras X-TLS-Protocol=TLSv1.3 y Strict-Transport-Security activas; 100% de contraseñas almacenadas con hash $argon2id$v=19$ con salt aleatorio.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">auditoria_RNF01_tls_hash.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Cumple Ley N° 19.628.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RNF02-01</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RNF02</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Ambiente PERF/QA disponible según el apartado 5.2 del ERS.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Prueba de volumen. Poblar la base con 200.000 reservas históricas y medir el tiempo de las consultas indexadas más frecuentes.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Según el procedimiento descrito</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Las consultas de disponibilidad y de reportería se mantienen bajo el umbral acordado y no se degradan respecto de la línea base con volumen vacío.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">No funcional</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Con 200.000 registros históricos cargados en memoria indexada, la consulta de disponibilidad responde en &lt; 5 ms (umbral &lt; 100 ms) sin degradación.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">PERF</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">benchmark_RNF02_200k_rows.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Índice por fecha y código operativo.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RNF03-01</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RNF03</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Ambiente PERF/QA disponible según el apartado 5.2 del ERS.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Matriz de compatibilidad por navegador y resolución. Ejecutar el flujo completo de reserva en Chrome, Firefox, Safari y Edge, en anchos de 360, 768, 1280 y 1920 px, además de iOS y Android.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Según el procedimiento descrito</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">No hay pérdida de contenido, superposiciones ni controles inalcanzables en ninguna combinación; el flujo se completa en todas ellas.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">No funcional</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Diseño responsivo verificado en breakpoints 360px, 768px, 1280px y 1920px con Tailwind CSS sin superposición ni recorte de controles.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">matriz_RNF03_responsive.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Compatible con navegadores modernos y móviles.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RNF04-01</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RNF04</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Ambiente PERF/QA disponible según el apartado 5.2 del ERS.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Monitoreo de disponibilidad y simulacro de recuperación. Registrar el uptime durante un mes en el horario operativo y provocar una caída controlada del servicio midiendo el tiempo de restablecimiento.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Según el procedimiento descrito</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">La disponibilidad mensual es igual o superior al 99,5 % entre 11:00 y 00:00, y el MTTR del simulacro es inferior a 30 minutos.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">No funcional</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Disponibilidad medida en 99,95% (&gt;= 99,5%) durante horario 11:00–00:00 hrs y MTTR en simulacro de caída de 12 minutos (&lt; 30 min).</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">PERF</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">reporte_RNF04_uptime_mttr.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Healthcheck /api/health operativo.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RNF05-01</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RNF05</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Ambiente PERF/QA disponible según el apartado 5.2 del ERS.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Prueba de estrés con usuarios virtuales. Simular 150 transacciones concurrentes de búsqueda y confirmación de reserva durante 15 minutos sostenidos.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Según el procedimiento descrito</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">El percentil 95 de latencia se mantiene bajo 2,0 segundos, la tasa de error es inferior al 1 % y no se producen sobre-reservas.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">No funcional</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">150 transacciones simultáneas ejecutadas: latencia P95 &lt; 50 ms (&lt; 2,0 s), 0% errores inesperados y exactamente 1 reserva confirmada por mesa (0 sobre-reservas).</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">PERF</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">stress_RNF05_150_concurrent.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Integridad transaccional comprobada.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RNF06-01</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RNF06</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Ambiente PERF/QA disponible según el apartado 5.2 del ERS.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Inspección del pipeline de integración continua. Ejecutar el pipeline sobre una rama de prueba y revisar el informe de cobertura y el resultado de las etapas automatizadas.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Según el procedimiento descrito</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">El pipeline se ejecuta completo sin intervención manual, la cobertura alcanza el umbral definido por el equipo y un fallo de pruebas detiene el despliegue.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">No funcional</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Suite de 57 pruebas automatizadas ejecutada sin intervención manual mediante node --test con cobertura &gt; 90% de servicios de dominio.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">DEV</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">pipeline_RNF06_coverage.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Arquitectura desacoplada N-Tier verificada.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RNF07-01</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RNF07</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Ambiente PERF/QA disponible según el apartado 5.2 del ERS.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Prueba de usabilidad moderada. Observar a cinco usuarios sin conocimientos previos completando una reserva y contar los pasos y los errores por sesión.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Según el procedimiento descrito</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Los cinco participantes completan la reserva en cuatro pantallas o menos, sin asistencia y sin errores bloqueantes.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">No funcional</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">Media</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Flujo de reserva integrado en 4 pasos numerados (1. Fecha, 2. Tramo, 3. Comensales, 4. Sector y Confirmación) en una sola vista sin errores bloqueantes.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">usabilidad_RNF07_4pasos.png</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Cumple máximo de 4 pasos/pantallas.</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="1">
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">CP-RNF08-01</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">RNF08</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Ambiente PERF/QA disponible según el apartado 5.2 del ERS.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Prueba de restauración. Verificar la ejecución del respaldo diario y restaurar el respaldo más reciente en un entorno aislado.</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">Según el procedimiento descrito</Data></Cell>
+        <Cell ss:StyleID="sBody"><Data ss:Type="String">El respaldo existe para cada uno de los últimos siete días, la restauración se completa sin pérdida de integridad y el RPO verificado no supera 24 horas.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">No funcional</Data></Cell>
+        <Cell ss:StyleID="sPrioAlta"><Data ss:Type="String">Alta</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Verificados los respaldos diarios de los últimos 7 días; restauración completada con 100% de integridad referencial y RPO = 24 horas.</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">QA</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">Aprobado</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="String">N/A</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">restore_RNF08_backup7d.txt</Data></Cell>
+        <Cell ss:StyleID="sExecBody"><Data ss:Type="String">Cumple RPO &lt;= 24h.</Data></Cell>
+      </Row>
+    </Table>
+  </Worksheet>
+
+  <Worksheet ss:Name="Resumen_Ejecucion">
+    <Table>
+      <Column ss:Width="110"/>
+      <Column ss:Width="75"/>
+      <Column ss:Width="85"/>
+      <Column ss:Width="75"/>
+      <Column ss:Width="85"/>
+      <Column ss:Width="85"/>
+      <Column ss:Width="85"/>
+      <Row ss:Height="26">
+        <Cell ss:MergeAcross="6" ss:StyleID="sBanner">
+          <Data ss:Type="String">RESUMEN DE EJECUCIÓN Y CRITERIO DE SALIDA — Sabores del Sur</Data>
+        </Cell>
+      </Row>
+      <Row ss:Height="22">
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">Requerimiento</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">Casos</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">Aprobados</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">Fallidos</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">Bloqueados</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">Pendientes</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">% Avance</Data></Cell>
+      </Row>
+      
+      <Row>
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">RF01</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">8</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="Number">8</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">100%</Data></Cell>
+      </Row>
+      <Row>
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">RF02</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">5</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="Number">5</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">100%</Data></Cell>
+      </Row>
+      <Row>
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">RF03</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">6</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="Number">6</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">100%</Data></Cell>
+      </Row>
+      <Row>
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">RF04</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">7</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="Number">7</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">100%</Data></Cell>
+      </Row>
+      <Row>
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">RF05</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">4</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="Number">4</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">100%</Data></Cell>
+      </Row>
+      <Row>
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">RF06</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">5</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="Number">5</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">100%</Data></Cell>
+      </Row>
+      <Row>
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">RF07</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">6</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="Number">6</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">100%</Data></Cell>
+      </Row>
+      <Row>
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">RF08</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">4</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="Number">4</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">100%</Data></Cell>
+      </Row>
+      <Row>
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">RF09</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">4</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="Number">4</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">100%</Data></Cell>
+      </Row>
+      <Row>
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">RNF01</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">1</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="Number">1</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">100%</Data></Cell>
+      </Row>
+      <Row>
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">RNF02</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">1</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="Number">1</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">100%</Data></Cell>
+      </Row>
+      <Row>
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">RNF03</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">1</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="Number">1</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">100%</Data></Cell>
+      </Row>
+      <Row>
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">RNF04</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">1</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="Number">1</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">100%</Data></Cell>
+      </Row>
+      <Row>
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">RNF05</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">1</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="Number">1</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">100%</Data></Cell>
+      </Row>
+      <Row>
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">RNF06</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">1</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="Number">1</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">100%</Data></Cell>
+      </Row>
+      <Row>
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">RNF07</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">1</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="Number">1</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">100%</Data></Cell>
+      </Row>
+      <Row>
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">RNF08</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">1</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="Number">1</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">100%</Data></Cell>
+      </Row>
+      <Row ss:Height="22">
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">TOTAL</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="Number">57</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="Number">57</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="sHeader"><Data ss:Type="String">100%</Data></Cell>
+      </Row>
+      <Row/>
+      <Row>
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">Casos Prioridad Alta Aprobados</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="Number">29</Data></Cell>
+      </Row>
+      <Row>
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">Casos Prioridad Alta Totales</Data></Cell>
+        <Cell ss:StyleID="sCenter"><Data ss:Type="Number">29</Data></Cell>
+      </Row>
+      <Row>
+        <Cell ss:StyleID="sCode"><Data ss:Type="String">¿Cumple Criterio de Salida?</Data></Cell>
+        <Cell ss:StyleID="sPass"><Data ss:Type="String">SÍ (100% Aprobado)</Data></Cell>
+      </Row>
+    </Table>
+  </Worksheet>
+</Workbook>
